@@ -1,0 +1,25 @@
+{
+  "title": "Critical k = 1/2 Negative Moments and Endpoint Large Deviations of ζ(s) Down to the Zero-Spacing Scale Under the Riemann Hypothesis",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Sun, Yizhe",
+      "orcid": "0009-0005-6505-5461"
+    }
+  ],
+  "keywords": [
+    "Riemann zeta function",
+    "Riemann Hypothesis",
+    "negative moments",
+    "Gonek conjecture",
+    "large deviations",
+    "rational Dirichlet polynomials",
+    "Montgomery-Vaughan mean value theorem",
+    "Landau-Gonek explicit formula",
+    "Lean 4",
+    "formal verification"
+  ],
+  "description": "Assuming the Riemann Hypothesis (RH) alone—with no zero-spacing or simplicity hypotheses—we establish sharp upper bounds for the critical k = 1/2 continuous and discrete horizontal negative moments of the Riemann zeta function ζ(1/2 + δ + it) across the entire shift range c / log T ≤ δ ≤ 1/2 for every fixed positive constant c. Specifically, uniformly for all sufficiently large T and all c / log T ≤ δ ≤ 1/2, we prove that the continuous negative moment (1/T) ∫ |ζ(1/2 + δ + it)|⁻¹ dt is bounded by O(δ⁻¹/⁴) (matching Gonek's RH lower bound, with implied constant depending only on c) and that the multiplicity-weighted discrete horizontal sum over nontrivial zeros ρ = 1/2 + iγ with γ in (T, 2T] satisfies ∑ |ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ⁻¹/⁴, with weighted horizontal moment δ ∑ |ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ³/⁴. As a companion result, we close the open critical endpoint κ = 1/2 of the Bui–Florea–Heycock Gaussian large-deviation upper bound for −log |ζ(1/2 + δ + it)|, establishing P(−log |ζ(1/2 + δ + it)| exceeding V) ≪ (log(1/δ))⁻¹/² exp(−V² / log(1/δ)) uniformly for κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ) and c / log T ≤ δ ≤ 1/2 for both continuous Lebesgue measure and discrete RH zero averages, with height threshold T₂(c) independent of κ₀ in (0, 1/2). The proof develops three analytic engines: an unconditional Rational Montgomery–Vaughan mean value theorem with explicit constant 26 alongside an RH Rational Landau–Gonek mean value theorem for rational Dirichlet polynomials; a localized Bernstein-derivative and moment-tilt framework resolving the multi-scale prime-sum obstructions down to δ ≥ c / log T; and a fixed-cutoff holomorphic Taylor tilt on intermediate large deviations. Every numbered theorem is formally verified end-to-end from Mathlib in Lean 4 across five independent kernels, accompanied by a 65- and 95-digit FLINT/Arb numerical verification suite."
+}

@@ -1,0 +1,64 @@
+name = "rh-critical-khalf-micro-window-mvt"
+version = "1.0.0"
+defaultTargets = [
+  "SolutionRationalMVT",
+  "SolutionLocalizationSeams",
+  "SolutionSeamC",
+  "SolutionMain",
+  "Solution",
+  "Headline",
+]
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "FormalMath"
+
+[[lean_lib]]
+name = "Foundations"
+
+[[lean_lib]]
+name = "OpenAI"
+
+[[lean_lib]]
+name = "HardGapBarrier1"
+
+[[lean_lib]]
+name = "MicroWindow"
+
+[[lean_lib]]
+name = "StatementRationalMVT"
+
+[[lean_lib]]
+name = "SolutionRationalMVT"
+
+[[lean_lib]]
+name = "StatementLocalizationSeams"
+
+[[lean_lib]]
+name = "SolutionLocalizationSeams"
+
+[[lean_lib]]
+name = "StatementSeamC"
+
+[[lean_lib]]
+name = "SolutionSeamC"
+
+[[lean_lib]]
+name = "StatementMain"
+
+[[lean_lib]]
+name = "SolutionMain"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Headline"

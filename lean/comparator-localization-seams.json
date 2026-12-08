@@ -1,0 +1,19 @@
+{
+  "challenge_module": "StatementLocalizationSeams",
+  "solution_module": "SolutionLocalizationSeams",
+  "theorem_names": [
+    "MicroWindow.Paper.lem31_bernstein_deriv",
+    "MicroWindow.Paper.prop32_localized_mvt_both",
+    "MicroWindow.Paper.prop33_seam_a_moment_tilt_both",
+    "MicroWindow.Paper.prop34_seam_b_multiscale_both",
+    "MicroWindow.Paper.lem_rational_lg_exponent_slack",
+    "MicroWindow.Paper.lem_moment_to_exp_and_split",
+    "MicroWindow.Paper.lem_multiscale_h_min_and_rj"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

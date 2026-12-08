@@ -1,0 +1,18 @@
+{
+  "challenge_module": "StatementMain",
+  "solution_module": "SolutionMain",
+  "theorem_names": [
+    "MicroWindow.Paper.thm2_micro_window_cont",
+    "MicroWindow.Paper.thm2_micro_window_disc",
+    "MicroWindow.Paper.thm2_micro_window_Jhor",
+    "MicroWindow.Paper.cor3_endpoint_kappa_half_cont",
+    "MicroWindow.Paper.cor3_endpoint_kappa_half_disc",
+    "MicroWindow.Paper.lem_range2_fubini_and_endpoint_algebra"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
