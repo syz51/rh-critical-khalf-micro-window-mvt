@@ -155,13 +155,13 @@ theorem headline_endpoint_kappa_half_large_deviations {c : ℝ} (hc : 0 < c) :
   refine ⟨?_, ?_⟩
   · calc _ ≤ C_c * ((Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ))) := by
           simpa [MicroWindow.SeamC.P_cont, MicroWindow.SeamC.W_delta, MicroWindow.SeamC.L_delta,
-            Set.mem_setOf_eq, mul_assoc] using h1
+            Set.mem_ofPred_eq, mul_assoc] using h1
       _ ≤ max C_c C_d * ((Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ))) :=
           mul_le_mul_of_nonneg_right (le_max_left _ _) henv_nn
       _ = max C_c C_d * (Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ)) := by ring
   · calc _ ≤ C_d * ((Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ))) := by
           simpa [MicroWindow.SeamC.P_disc, MicroWindow.SeamC.W_delta, MicroWindow.SeamC.L_delta,
-            Set.mem_setOf_eq, mul_assoc] using h2
+            Set.mem_ofPred_eq, mul_assoc] using h2
       _ ≤ max C_c C_d * ((Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ))) :=
           mul_le_mul_of_nonneg_right (le_max_right _ _) henv_nn
       _ = max C_c C_d * (Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ)) := by ring
