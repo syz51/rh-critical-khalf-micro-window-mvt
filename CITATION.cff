@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-6505-5461"
     email: "syzroy@gmail.com"
 date-released: "2026-12-09"
-version: "1.0.1"
+version: "1.1.0"
 doi: "10.5281/zenodo.24990953"
 repository-code: "https://github.com/syz51/rh-critical-khalf-micro-window-mvt"
 license: MIT
@@ -20,12 +20,18 @@ abstract: >-
   Uniformly for all sufficiently large T and all c / log T ≤ δ ≤ 1/2, we prove that the
   continuous negative moment satisfies (1/T) ∫ |ζ(1/2 + δ + it)|⁻¹ dt ≪ δ⁻¹/⁴ (matching
   Gonek's RH lower bound) and that the multiplicity-weighted discrete horizontal sum over
-  nontrivial zeros ρ = 1/2 + iγ satisfies ∑ |ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ⁻¹/⁴, with
-  weighted horizontal moment δ ∑ |ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ³/⁴. We also close
+  nontrivial zeros ρ = 1/2 + iγ satisfies ∑ m(ρ)|ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ⁻¹/⁴, with
+  weighted horizontal moment δ ∑ m(ρ)|ζ(1/2 + δ + iγ)|⁻¹ ≪ T (log T) δ³/⁴. We also close
   the open critical endpoint κ = 1/2 of the Bui–Florea–Heycock Gaussian large-deviation
   upper bound for −log |ζ(1/2 + δ + it)| uniformly for κ₀ log(1/δ) ≤ V ≤ (1/2) log(1/δ)
   and c / log T ≤ δ ≤ 1/2 for both continuous and discrete RH zero averages, with height
-  threshold T₂(c) independent of κ₀ in (0, 1/2). The proof introduces an unconditional
+  threshold T₂(c) independent of κ₀ in (0, 1/2). As a direct corollary for all
+  subcritical exponents k in (0, 1/2), with height threshold T₃(c) strictly independent
+  of k, we deduce both the continuous bound (1/T) ∫ |ζ(1/2 + δ + it)|⁻²ᵏ dt ≪ δ⁻ᵏ²
+  (previously proved by Bui–Florea–Heycock) and the new multiplicity-weighted discrete
+  horizontal bounds ∑ m(ρ)|ζ(1/2 + δ + iγ)|⁻²ᵏ ≪ T (log T) δ⁻ᵏ² and
+  δ²ᵏ ∑ m(ρ)|ζ(1/2 + δ + iγ)|⁻²ᵏ ≪ T (log T) δ²ᵏ⁻ᵏ² (scaling as T (log T)⁽ᵏ⁻¹⁾² at
+  δ = c / log T). The proof introduces an unconditional
   Rational Montgomery–Vaughan mean value theorem (explicit constant 26), an RH Rational
   Landau–Gonek mean value theorem, a Bernstein-derivative localized moment-tilt method,
   and a fixed-cutoff holomorphic Taylor tilt. Every numbered theorem is formally verified

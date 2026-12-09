@@ -5,12 +5,13 @@ SPDX-License-Identifier: Apache-2.0
 -/
 import MicroWindow.AlgebraicCore
 import MicroWindow.Main.HeadlineTheorems
+import MicroWindow.Main.SubcriticalMoments
 import Mathlib.Tactic
 
 /-!
 # Certified Solution — Shard 4: Headline Micro-Window Moments & Endpoint `κ = 1/2` (`SolutionMain`)
 
-Zero-`sorry`, zero-custom-axiom implementation of all six theorems declared in
+Zero-`sorry`, zero-custom-axiom implementation of all nine theorems declared in
 `StatementMain.lean`.
 -/
 
@@ -60,6 +61,35 @@ theorem cor3_endpoint_kappa_half_disc {c : ℝ} (hc : 0 < c) :
           P_disc T {t | V < W_delta δ t} ≤
             C_2 * (L_delta δ) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / L_delta δ)) :=
   f141_corollary2_endpoint_kappa_half_disc hc
+
+theorem cor4_subcritical_cont {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          (1 / T) * ∫ t in T..(2 * T),
+              ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (t : ℂ) * Complex.I)‖ ^ (-(2 * k)) ≤
+            C_3 * δ ^ (-(k ^ 2))) :=
+  f141_corollary4_subcritical_cont hc
+
+theorem cor4_subcritical_disc {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          (∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C_3 * T * Real.log T * δ ^ (-(k ^ 2))) :=
+  f141_corollary4_subcritical_disc hc
+
+theorem cor4_subcritical_Jhor {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          δ ^ (2 * k) * (∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C_3 * T * Real.log T * δ ^ (2 * k - k ^ 2)) :=
+  f141_corollary4_subcritical_Jhor hc
 
 theorem lem_range2_fubini_and_endpoint_algebra :
     (∀ V u L_δ : ℝ, 0 < L_δ →

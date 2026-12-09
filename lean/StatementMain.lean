@@ -12,8 +12,9 @@ import Mathlib.Tactic
 Proof-free theorem statements (proved by `sorry` here, matched definitionally against
 `SolutionMain.lean` by `lake comparator`) for Theorem 1.2 (`I_{-1/2}`, `M_{-1/2}^{hor}`,
 `J_{-1/2}^{hor}` uniformly across `c / log T ≤ δ ≤ 1/2`), Corollary 1.3 (closed endpoint
-`κ = 1/2` Gaussian large deviations with threshold `T_2(c)` independent of `κ₀`), and
-the Range-2 / endpoint algebraic completion lemma.
+`κ = 1/2` Gaussian large deviations with threshold `T_2(c)` independent of `κ₀`),
+Corollary 1.4 (subcritical `0 < k < 1/2` continuous and discrete horizontal moments with
+threshold `T_3(c)` independent of `k`), and the Range-2 / endpoint algebraic completion lemma.
 -/
 
 set_option autoImplicit false
@@ -83,6 +84,51 @@ theorem cor3_endpoint_kappa_half_disc {c : ℝ} (hc : 0 < c) :
           κ₀ * L_delta δ ≤ V → V ≤ (1 / 2 : ℝ) * L_delta δ →
           P_disc T {t | V < W_delta δ t} ≤
             C_2 * (L_delta δ) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / L_delta δ)) := by
+  sorry
+
+/-- **Corollary 1.4(1) (Subcritical `0 < k < 1/2` Continuous Negative Moment):**
+Under `RiemannHypothesis`, for every `c > 0`, there exists `T_3 ≥ 100` (**independent of `k`**)
+such that for every `k ∈ (0, 1/2)`, there exists `C_3 > 0` such that uniformly for all
+`T ≥ T_3` and all `c / log T ≤ δ ≤ 1/2`:
+`(1 / T) * ∫ t in T..(2 * T), ‖ζ(1/2 + δ + i t)‖ ^ (-(2 * k)) ≤ C_3 * δ ^ (-(k ^ 2))`. -/
+theorem cor4_subcritical_cont {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          (1 / T) * ∫ t in T..(2 * T),
+              ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (t : ℂ) * Complex.I)‖ ^ (-(2 * k)) ≤
+            C_3 * δ ^ (-(k ^ 2))) := by
+  sorry
+
+/-- **Corollary 1.4(2) (Subcritical `0 < k < 1/2` Discrete Horizontal Negative Moment):**
+Under `RiemannHypothesis` alone (zero simplicity or spacing assumptions, counting zeros with
+multiplicity), for every `c > 0`, there exists `T_3 ≥ 100` (**independent of `k`**) such that
+for every `k ∈ (0, 1/2)`, there exists `C_3 > 0` such that uniformly for all `T ≥ T_3` and all
+`c / log T ≤ δ ≤ 1/2`:
+`∑_{T < γ ≤ 2T} m(ρ) * ‖ζ(1/2 + δ + i γ)‖ ^ (-(2 * k)) ≤ C_3 * T * log T * δ ^ (-(k ^ 2))`. -/
+theorem cor4_subcritical_disc {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          (∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C_3 * T * Real.log T * δ ^ (-(k ^ 2))) := by
+  sorry
+
+/-- **Corollary 1.4(3) (Subcritical `0 < k < 1/2` Weighted Discrete Horizontal Moment):**
+Under `RiemannHypothesis`, for every `c > 0`, there exists `T_3 ≥ 100` (**independent of `k`**)
+such that for every `k ∈ (0, 1/2)`, there exists `C_3 > 0` such that uniformly for all
+`T ≥ T_3` and all `c / log T ≤ δ ≤ 1/2`:
+`δ ^ (2 * k) * ∑_{T < γ ≤ 2T} m(ρ) * ‖ζ(1/2 + δ + i γ)‖ ^ (-(2 * k)) ≤ C_3 * T * log T * δ ^ (2 * k - k ^ 2)`. -/
+theorem cor4_subcritical_Jhor {c : ℝ} (hc : 0 < c) :
+    ∃ T_3 : ℝ, (100 : ℝ) ≤ T_3 ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C_3 : ℝ, 0 < C_3 ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T_3 ≤ T → c / L_T T ≤ δ → δ ≤ 1 / 2 →
+          δ ^ (2 * k) * (∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C_3 * T * Real.log T * δ ^ (2 * k - k ^ 2)) := by
   sorry
 
 /-- **Lemma 5.1 (Fubini Completion, Endpoint `κ ≤ 1/2` Identity & `u`-Cancellation):**

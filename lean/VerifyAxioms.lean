@@ -8,7 +8,7 @@ import Headline
 /-!
 # Standard-Axiom Audit (`VerifyAxioms.lean`)
 
-Prints the exact axiom footprint of all 25 comparator-verified theorems and all 3 raw-Mathlib
+Prints the exact axiom footprint of all 28 comparator-verified theorems and all 4 raw-Mathlib
 headline theorems (expected subset of `{propext, Classical.choice, Quot.sound}`).
 -/
 
@@ -43,9 +43,13 @@ headline theorems (expected subset of `{propext, Classical.choice, Quot.sound}`)
 #print axioms MicroWindow.Paper.thm2_micro_window_Jhor
 #print axioms MicroWindow.Paper.cor3_endpoint_kappa_half_cont
 #print axioms MicroWindow.Paper.cor3_endpoint_kappa_half_disc
+#print axioms MicroWindow.Paper.cor4_subcritical_cont
+#print axioms MicroWindow.Paper.cor4_subcritical_disc
+#print axioms MicroWindow.Paper.cor4_subcritical_Jhor
 #print axioms MicroWindow.Paper.lem_range2_fubini_and_endpoint_algebra
 
 -- Headline raw-Mathlib showcase
 #print axioms MicroWindow.Headline.headline_rational_mv_and_lg_mvt
 #print axioms MicroWindow.Headline.headline_rh_critical_khalf_micro_window
 #print axioms MicroWindow.Headline.headline_endpoint_kappa_half_large_deviations
+#print axioms MicroWindow.Headline.headline_subcritical_moments

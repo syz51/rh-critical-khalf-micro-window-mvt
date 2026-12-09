@@ -166,13 +166,67 @@ theorem headline_endpoint_kappa_half_large_deviations {c : ℝ} (hc : 0 < c) :
           mul_le_mul_of_nonneg_right (le_max_right _ _) henv_nn
       _ = max C_c C_d * (Real.log (1 / δ)) ^ (-(1 / 2 : ℝ)) * Real.exp (-V ^ 2 / Real.log (1 / δ)) := by ring
 
+/-- **Headline Theorem 4 (Corollary 1.4 — Subcritical `0 < k < 1/2` Continuous & Discrete
+Horizontal Negative Moments in Raw Mathlib Primitives, with `T₃(c)` Independent of `k`):**
+Under `RiemannHypothesis` alone (zero simplicity or spacing assumptions on the zeros), for every
+`c > 0`, there exists `T₃ ≥ 100` (**strictly independent of `k`**) such that for every
+`k ∈ (0, 1/2)`, there exists `C₃ > 0` such that uniformly for all `T ≥ T₃` and all
+`c / log T ≤ δ ≤ 1/2`:
+1. `(1/T) ∫_T^{2T} ‖ζ(1/2 + δ + i t)‖^{-2k} dt ≤ C₃ δ^{-k²}`,
+2. `∑_{T < γ ≤ 2T} m(ρ) ‖ζ(1/2 + δ + i γ)‖^{-2k} ≤ C₃ T (log T) δ^{-k²}`,
+3. `δ^{2k} · ∑_{T < γ ≤ 2T} m(ρ) ‖ζ(1/2 + δ + i γ)‖^{-2k} ≤ C₃ T (log T) δ^{2k - k²}`. -/
+theorem headline_subcritical_moments {c : ℝ} (hc : 0 < c) :
+    ∃ T₃ : ℝ, (100 : ℝ) ≤ T₃ ∧
+      ∀ {k : ℝ}, 0 < k → k < 1 / 2 → ∃ C₃ : ℝ, 0 < C₃ ∧
+        (RiemannHypothesis → ∀ {T δ : ℝ}, T₃ ≤ T → c / Real.log T ≤ δ → δ ≤ 1 / 2 →
+          ((1 / T) * ∫ t in T..(2 * T),
+              ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (t : ℂ) * Complex.I)‖ ^ (-(2 * k)) ≤
+            C₃ * δ ^ (-(k ^ 2))) ∧
+          ((∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C₃ * T * Real.log T * δ ^ (-(k ^ 2))) ∧
+          (δ ^ (2 * k) * (∑ ρ ∈ (Zeta23.zerosIn_finite T (2 * T)).toFinset,
+              (Zeta23.zeroMult ρ : ℝ) *
+                ‖riemannZeta (((1 / 2 + δ : ℝ) : ℂ) + (ρ.im : ℂ) * Complex.I)‖ ^ (-(2 * k))) ≤
+            C₃ * T * Real.log T * δ ^ (2 * k - k ^ 2))) := by
+  obtain ⟨T_c, hTc, hcont⟩ := MicroWindow.Paper.cor4_subcritical_cont hc
+  obtain ⟨T_d, hTd, hdisc⟩ := MicroWindow.Paper.cor4_subcritical_disc hc
+  obtain ⟨T_j, hTj, hjhor⟩ := MicroWindow.Paper.cor4_subcritical_Jhor hc
+  set T₃ : ℝ := max (max T_c T_d) T_j
+  refine ⟨T₃, hTj.trans (le_max_right _ _), fun {k} hk_pos hk_lt => ?_⟩
+  obtain ⟨C_c, hCc, hc_bd⟩ := hcont hk_pos hk_lt
+  obtain ⟨C_d, hCd, hd_bd⟩ := hdisc hk_pos hk_lt
+  obtain ⟨C_j, hCj, hj_bd⟩ := hjhor hk_pos hk_lt
+  set C₃ : ℝ := max (max C_c C_d) C_j
+  refine ⟨C₃, lt_of_lt_of_le hCj (le_max_right _ _), fun hRH {T δ} hT hδ_lo hδ_ub => ?_⟩
+  have hT_pos : 0 < T := by linarith [hTj.trans ((le_max_right _ _).trans hT)]
+  have hlog_pos : 0 < Real.log T := Real.log_pos (by linarith [hTj.trans ((le_max_right _ _).trans hT)])
+  have hδ_pos : 0 < δ := lt_of_lt_of_le (div_pos hc hlog_pos) hδ_lo
+  have h1 := hc_bd hRH (((le_max_left _ _).trans (le_max_left _ _)).trans hT) hδ_lo hδ_ub
+  have h2 := hd_bd hRH (((le_max_right _ _).trans (le_max_left _ _)).trans hT) hδ_lo hδ_ub
+  have h3 := hj_bd hRH ((le_max_right _ _).trans hT) hδ_lo hδ_ub
+  refine ⟨?_, ?_, ?_⟩
+  · exact h1.trans (mul_le_mul_of_nonneg_right ((le_max_left _ _).trans (le_max_left _ _))
+      (Real.rpow_nonneg hδ_pos.le _))
+  · calc _ ≤ C_d * (T * Real.log T * δ ^ (-(k ^ 2))) := by
+          simpa [mul_assoc] using h2
+      _ ≤ C₃ * (T * Real.log T * δ ^ (-(k ^ 2))) :=
+          mul_le_mul_of_nonneg_right ((le_max_right _ _).trans (le_max_left _ _)) (by positivity)
+      _ = C₃ * T * Real.log T * δ ^ (-(k ^ 2)) := by ring
+  · calc _ ≤ C_j * (T * Real.log T * δ ^ (2 * k - k ^ 2)) := by
+          simpa [mul_assoc] using h3
+      _ ≤ C₃ * (T * Real.log T * δ ^ (2 * k - k ^ 2)) :=
+          mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity)
+      _ = C₃ * T * Real.log T * δ ^ (2 * k - k ^ 2) := by ring
+
 end
 
 /-! ## Concrete Non-Vacuity Witness -/
 
-/-- Concrete witness instantiating all three raw-Mathlib headline theorems simultaneously:
+/-- Concrete witness instantiating all four raw-Mathlib headline theorems simultaneously:
 Rational MV (`X₁ = 3, X₂ = 2, T = 100`, nonzero `c(1,1) = 1`), Theorem 1.2 (`c = 1`),
-and Corollary 1.3 (`c = 1, κ₀ = 1/4`). -/
+Corollary 1.3 (`c = 1, κ₀ = 1/4`), and Corollary 1.4 (`c = 1, k = 1/4`). -/
 example :
     (let c : ℕ × ℕ → ℂ := fun r => if r = (1, 1) then 1 else 0
      let R := ((Finset.Icc 1 3) ×ˢ (Finset.Icc 1 2)).filter (fun r => Nat.Coprime r.1 r.2)
@@ -181,11 +235,14 @@ example :
      |(1 / (100 : ℝ)) * (∫ t in (100 : ℝ)..(2 * 100), ‖H t‖ ^ 2) - C₂| ≤
        26 * (((3 : ℝ) * (2 : ℝ)) / 100) * C₂) ∧
     (∃ C₁ T₁ : ℝ, 0 < C₁ ∧ (100 : ℝ) ≤ T₁) ∧
-    (∃ T₂ C₂ : ℝ, (100 : ℝ) ≤ T₂ ∧ 0 < C₂) := by
+    (∃ T₂ C₂ : ℝ, (100 : ℝ) ≤ T₂ ∧ 0 < C₂) ∧
+    (∃ T₃ C₃ : ℝ, (100 : ℝ) ≤ T₃ ∧ 0 < C₃) := by
   obtain ⟨C₁, T₁, hC₁, hT₁, _⟩ := headline_rh_critical_khalf_micro_window (c := 1) one_pos
   obtain ⟨T₂, hT₂, hcor⟩ := headline_endpoint_kappa_half_large_deviations (c := 1) one_pos
   obtain ⟨C₂, hC₂, _⟩ := hcor (κ₀ := 1 / 4) (by norm_num) (by norm_num)
+  obtain ⟨T₃, hT₃, hsub⟩ := headline_subcritical_moments (c := 1) one_pos
+  obtain ⟨C₃, hC₃, _⟩ := hsub (k := 1 / 4) (by norm_num) (by norm_num)
   exact ⟨headline_rational_mv_and_lg_mvt.1 3 2 100 _ (by norm_num) (by norm_num) (by norm_num),
-    ⟨C₁, T₁, hC₁, hT₁⟩, ⟨T₂, C₂, hT₂, hC₂⟩⟩
+    ⟨C₁, T₁, hC₁, hT₁⟩, ⟨T₂, C₂, hT₂, hC₂⟩, ⟨T₃, C₃, hT₃, hC₃⟩⟩
 
 end MicroWindow.Headline

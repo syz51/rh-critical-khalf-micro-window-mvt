@@ -6,8 +6,9 @@ Down to the Zero-Spacing Scale Under the Riemann Hypothesis".
 Independently certifies all numerical constants, exact rational identities,
 exhaustive Rational Montgomery-Vaughan frequency-gap checks, Bernstein
 localized-bump derivative benchmarks, localized moment-tilt budgets,
-multi-scale lower-barrier margins, and fixed-cutoff holomorphic Taylor and
-orthogonal L^2 MGF inequalities reported in the manuscript.
+multi-scale lower-barrier margins, fixed-cutoff holomorphic Taylor and
+orthogonal L^2 MGF inequalities, and Corollary 1.4 subcritical Gaussian-sum
+and exponent identities reported in the manuscript.
 
 Every numerical assertion operates strictly on `flint.arb` ball enclosures or
 exact `fractions.Fraction` values (never casting `flint.arb` to Python `float`
@@ -308,16 +309,87 @@ def certify_holomorphic_tilt(dps: int) -> dict[str, Any]:
     }
 
 
+def certify_subcritical_moments(dps: int) -> dict[str, Any]:
+    """Certify Corollary 1.4 subcritical 0 < k < 1/2 algebraic identities,
+    integer Gaussian sum constant G = (log 2)^(-1/2) + sqrt(pi), Region-3
+    exponent slack (k - 1/2)^2 > 0, and Gonek/HLZ exponent 1 - (2k - k^2) = (k - 1)^2.
+    """
+    ctx.dps = dps
+    log2_b = arb(2).log()
+    pi_b = arb.pi()
+    g_const = (log2_b ** (arb(-1) / arb(2))) + pi_b.sqrt()
+    assert g_const > arb("2.9735762596")
+    assert g_const < arb("2.9735762597")
+
+    # 1. Exact rational algebraic identities for representative k in (0, 1/2)
+    k_grid = (Fraction(1, 10), Fraction(1, 4), Fraction(1, 3), Fraction(2, 5), Fraction(9, 20))
+    for k_f in k_grid:
+        # Region-3 slack: (1/2 - k) - 1/4 = (k - 1/2)^2 - k^2 with (k - 1/2)^2 > 0
+        slack_f = (k_f - Fraction(1, 2)) ** 2
+        assert slack_f > 0
+        assert (Fraction(1, 2) - k_f) - Fraction(1, 4) == slack_f - k_f * k_f
+        # Gonek/HLZ discrete scaling exponent: 1 - (2k - k^2) = (k - 1)^2
+        assert Fraction(1, 1) - (2 * k_f - k_f * k_f) == (k_f - Fraction(1, 1)) ** 2
+        # Gaussian exponent completion: 2 k V - V^2 / L = k^2 L - (V - k L)^2 / L
+        for l_f in (Fraction(1, 1), Fraction(5, 1), Fraction(20, 1)):
+            for v_f in (k_f * l_f / 2, k_f * l_f, l_f / 2):
+                lhs_f = 2 * k_f * v_f - (v_f * v_f) / l_f
+                rhs_f = (k_f * k_f) * l_f - ((v_f - k_f * l_f) ** 2) / l_f
+                assert lhs_f == rhs_f
+
+    # 2. Direct FLINT/Arb verification of unit-step integer Gaussian sum <= G
+    #    and Region-3 power dominance delta^(1/2 - k) * delta^(-1/4) < delta^(-k^2)
+    max_gaussian_sum = arb(0)
+    for k_f in k_grid:
+        k_b = arb(k_f.numerator) / arb(k_f.denominator)
+        for delta_f in (Fraction(1, 2), Fraction(1, 10), Fraction(1, 10000)):
+            d_b = arb(delta_f.numerator) / arb(delta_f.denominator)
+            l_b = (arb(1) / d_b).log()
+            # Region-3 dominance
+            reg3_lhs = (d_b ** (arb("0.5") - k_b)) * (d_b ** arb("-0.25"))
+            reg3_rhs = d_b ** (-(k_b * k_b))
+            assert reg3_lhs < reg3_rhs
+            # Unit-step integer Gaussian sum on [(k/2) L, (1/2) L]
+            width_b = (arb("0.5") - k_b / arb(2)) * l_b
+            n_top = int(math.floor(float(width_b.mid())))
+            assert arb(n_top) <= width_b
+            assert width_b < arb(n_top + 1)
+            acc = arb(0)
+            for m in range(n_top + 1):
+                v_m = (k_b / arb(2)) * l_b + arb(m)
+                acc = acc + (-arb_pow_nat(v_m - k_b * l_b, 2) / l_b).exp()
+            scaled = (l_b ** (arb(-1) / arb(2))) * acc
+            assert scaled < g_const
+            if bool(scaled > max_gaussian_sum):
+                max_gaussian_sum = scaled
+
+    # Worst-case half-integer straddling check at a = -1/2, L = log 2 (middle pair +/- 0.5)
+    acc_half = arb(0)
+    for m_int in range(-10, 11):
+        u_b = arb("-0.5") + arb(m_int)
+        acc_half = acc_half + (-arb_pow_nat(u_b, 2) / log2_b).exp()
+    scaled_half = (log2_b ** (arb(-1) / arb(2))) * acc_half
+    assert scaled_half < g_const
+
+    return {
+        "gaussian_sum_const": g_const,
+        "max_gaussian_sum": max_gaussian_sum,
+        "scaled_half_log2": scaled_half,
+    }
+
+
 def main() -> None:
     res_65 = {
         "mv_ms": certify_rational_mv_and_multiscale(dps=65),
         "loc": certify_localized_tilt_and_bernstein(dps=65),
         "hol": certify_holomorphic_tilt(dps=65),
+        "sub": certify_subcritical_moments(dps=65),
     }
     res_95 = {
         "mv_ms": certify_rational_mv_and_multiscale(dps=95),
         "loc": certify_localized_tilt_and_bernstein(dps=95),
         "hol": certify_holomorphic_tilt(dps=95),
+        "sub": certify_subcritical_moments(dps=95),
     }
 
     # Cross-precision 65 vs 95 digit overlap checks strictly in flint.arb
@@ -329,6 +401,8 @@ def main() -> None:
         assert abs(res_65["loc"][key] - res_95["loc"][key]) < tol
     for key in ("case_a_slope", "taylor_v1", "mgf_ratio", "gain_over_l3sq"):
         assert abs(res_65["hol"][key] - res_95["hol"][key]) < tol
+    for key in ("gaussian_sum_const", "max_gaussian_sum", "scaled_half_log2"):
+        assert abs(res_65["sub"][key] - res_95["sub"][key]) < tol
 
     print("ALL 65/95-DIGIT FLINT/ARB VERIFICATION CHECKS PASSED:")
     print(f"  Rational MV min scaled gap (X1=30, X2=12, pair {res_95['mv_ms']['min_pair']}): {res_95['mv_ms']['min_scaled_gap'].str(12)}")
@@ -340,6 +414,8 @@ def main() -> None:
     print(f"  Case B V=1 Taylor ratio: {res_95['hol']['taylor_v1'].str(10)}")
     print(f"  10-prime N=6 MGF ratio: {res_95['hol']['mgf_ratio'].str(12)}")
     print(f"  Case B L_2=1e5 gain / L_3^2: {res_95['hol']['gain_over_l3sq'].str(10)}")
+    print(f"  Subcritical Gaussian sum const (log 2)^(-1/2) + sqrt(pi): {res_95['sub']['gaussian_sum_const'].str(12)}")
+    print(f"  Subcritical worst unit-step sum / half-shift sum: {res_95['sub']['max_gaussian_sum'].str(10)} / {res_95['sub']['scaled_half_log2'].str(10)}")
 
 
 if __name__ == "__main__":

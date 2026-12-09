@@ -59,32 +59,28 @@
 \begin{abstract}
 Assuming the Riemann Hypothesis (RH) alone---with no zero-spacing or simplicity
 hypotheses---we prove sharp upper bounds for the critical $k = \frac{1}{2}$
-continuous and discrete horizontal negative moments of the Riemann
-zeta-function $\zeta(\frac{1}{2} + \delta + it)$ across the entire shift range
-$c(\log T)^{-1} \le \delta \le \frac{1}{2}$ for every fixed $c > 0$.
+continuous and discrete horizontal negative moments of
+$\zeta(\frac{1}{2} + \delta + it)$ across $c(\log T)^{-1} \le \delta \le \frac{1}{2}$
+for every fixed $c > 0$.
 Uniformly for $T \ge T_1(c)$ and $c(\log T)^{-1} \le \delta \le \frac{1}{2}$,
-we show that $I_{-\frac{1}{2}}(\delta, T) \ll_c \delta^{-\frac{1}{4}}$ (matching
-Gonek's RH lower bound), and that the multiplicity-weighted discrete horizontal
-sum over nontrivial zeros $\rho = \frac{1}{2} + i\gamma$ with $T < \gamma \le 2T$
-satisfies $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c
-T(\log T)\delta^{-\frac{1}{4}}$ and
-$J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) := \delta
-\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c
-T(\log T)\delta^{\frac{3}{4}}$ (the horizontally shifted analogue of Gonek's
-discrete derivative moment at scale $\delta$, without implying a bound on
-$\sum \lvert\zeta'(\rho)\rvert^{-1}$ itself).
-We simultaneously close the open critical endpoint $\kappa = \frac{1}{2}$ of
-the Bui--Florea--Heycock Gaussian large-deviation upper bound for
-$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$ uniformly for
-$\kappa_0 L_\delta \le V \le \frac{1}{2} L_\delta$ and
-$c(\log T)^{-1} \le \delta \le \frac{1}{2}$ for both continuous and discrete
-zero averages, with height threshold $T_2(c)$ independent of
-$\kappa_0 \in (0, \frac{1}{2})$.
-The proof introduces an unconditional Rational Montgomery--Vaughan mean value
-theorem (explicit constant $26$), an RH Rational Landau--Gonek mean value
-theorem, a Bernstein-derivative localized moment-tilt method, and a
-fixed-cutoff holomorphic Taylor tilt. Every numbered result is formally
-verified in Lean~4 directly from Mathlib.
+we prove $I_{-\frac{1}{2}}(\delta, T) \ll_c \delta^{-\frac{1}{4}}$ (matching
+Gonek's RH lower bound),
+$\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{-\frac{1}{4}}$,
+and $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{\frac{3}{4}}$.
+We also close the critical endpoint $\kappa = \frac{1}{2}$ of the
+Bui--Florea--Heycock Gaussian large-deviation upper bound for
+$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$ on
+$[\kappa_0 L_\delta, \frac{1}{2} L_\delta]$ for both continuous and discrete
+zero averages, with $T_2(c)$ independent of $\kappa_0 \in (0, \frac{1}{2})$.
+As a corollary for all $0 < k < \frac{1}{2}$ (with $T_3(c)$ independent of $k$),
+we deduce both $I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$ (due to
+Bui--Florea--Heycock) and the new multiplicity-weighted discrete horizontal
+bounds $\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{-k^2}$
+and $J_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{2k - k^2}$.
+The proof introduces Rational Montgomery--Vaughan and RH Rational Landau--Gonek
+mean value theorems, a Bernstein-derivative localized moment-tilt method, and a
+fixed-cutoff holomorphic Taylor tilt. Every numbered result is formally verified
+in Lean~4 from Mathlib.
 \end{abstract}
 
 \maketitle
@@ -152,23 +148,25 @@ derivative moments $J_{-k}(T) := \sum_{T < \gamma \le 2T} \lvert\zeta'(\rho)\rve
 (which require simplicity of zeros and whose only known RH upper bounds over
 full-density subfamilies are due to Bui, Florea, and
 Milinovich~\cite{BuiFloreaMilinovich2024}), the horizontally shifted discrete
-moment
+moment (for any $k > 0$)
 \[
-  \mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)
+  \mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta)
   := \sum_{T < \gamma \le 2T} m(\rho)
-     \left\lvert \zeta\!\left(\frac{1}{2} + \delta + i\gamma\right) \right\rvert^{-1},
+     \left\lvert \zeta\!\left(\frac{1}{2} + \delta + i\gamma\right) \right\rvert^{-2k},
   \qquad
-  J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)
-  := \delta\,\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta),
+  J_{-k}^{\mathrm{hor}}(T; \delta)
+  := \delta^{2k}\,\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta),
 \]
 where each nontrivial zero $\rho = \frac{1}{2} + i\gamma$ is weighted by its
 analytic multiplicity $m(\rho) \ge 1$, is well-defined under RH alone without
 any simplicity or zero-spacing hypothesis. By the local expansion
 $\zeta(\rho + \delta) \approx \delta \zeta'(\rho)$, the weighted sum
-$J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$ models $J_{-\frac{1}{2}}(T)$ at
+$J_{-k}^{\mathrm{hor}}(T; \delta)$ models $J_{-k}(T)$ at
 the zero-spacing scale $\delta \asymp (\log T)^{-1}$ (while remaining a strictly
 distinct shifted quantity whose upper bound does not by itself imply a bound on
-$J_{-\frac{1}{2}}(T)$).
+$J_{-k}(T)$). At $k = \frac{1}{2}$ this reduces to
+$\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) = \sum m(\rho)\lvert\zeta(\frac{1}{2}+\delta+i\gamma)\rvert^{-1}$
+and $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) = \delta\,\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$.
 
 \subsection{Notation}
 Throughout the paper, set
@@ -317,19 +315,60 @@ for both $\PP_* = \PP$ (continuous Lebesgue measure on $[T, 2T]$) and
 $\PP_* = \PP_0$ (multiplicity-weighted discrete zero measure on $(T, 2T]$).
 \end{corollary}
 
+Combining Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} via a
+three-region decomposition immediately yields the full subcritical range
+$0 < k < \frac{1}{2}$ for both continuous and multiplicity-weighted discrete
+horizontal moments, with a height threshold $T_3(c)$ strictly independent of $k$.
+
+\begin{corollary}[Subcritical $0 < k < \frac{1}{2}$ Continuous and Discrete Horizontal Moments]\label{cor:subcritical}
+Assume RH. For every fixed $c > 0$, there exists $T_3 = T_3(c) \ge 100$
+(independent of $k$) such that for every $k \in (0, \frac{1}{2})$, there exists
+$C_3 = C_3(c, k) > 0$ such that uniformly for all $T \ge T_3$ and all $\delta$
+satisfying $c L_T^{-1} \le \delta \le \frac{1}{2}$,
+\begin{align}
+  I_{-k}(\delta, T)
+  &\le C_3\,\delta^{-k^2}, \label{eq:cor4-cont} \\
+  \mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta)
+  &\le C_3\,T L_T\,\delta^{-k^2}, \label{eq:cor4-disc} \\
+  J_{-k}^{\mathrm{hor}}(T; \delta)
+  &\le C_3\,T L_T\,\delta^{2k - k^2}. \label{eq:cor4-jhor}
+\end{align}
+In particular, at the zero-spacing boundary $\delta = c L_T^{-1}$,
+\eqref{eq:cor4-jhor} gives
+$J_{-k}^{\mathrm{hor}}(T; c L_T^{-1}) \ll_{c,k} T L_T^{(k - 1)^2}$
+(matching the Gonek--Hejhal exponent $(k - 1)^2 = 1 - (2k - k^2)$ without any
+simplicity or zero-spacing hypotheses).
+\end{corollary}
+
+\begin{remark}[Prior art and completion of the discrete horizontal suite]
+The continuous subcritical upper bound~\eqref{eq:cor4-cont} is due to Bui,
+Florea, and Heycock~\cite[Theorem~1.1]{BuiFloreaHeycock2026}; we record it in
+Corollary~\ref{cor:subcritical} because the same three-region deduction from
+Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} recovers it
+directly with $T_3(c)$ independent of $k$. By contrast, the multiplicity-weighted
+discrete horizontal estimates~\eqref{eq:cor4-disc}--\eqref{eq:cor4-jhor} (holding
+uniformly for all $0 < k < \frac{1}{2}$ and $c L_T^{-1} \le \delta \le \frac{1}{2}$
+under RH alone, with zero simplicity or spacing hypotheses and $T_3(c)$
+independent of $k$) are new. Together with Theorem~\ref{thm:micro-window}
+($k = \frac{1}{2}$) and our companion work~\cite{Sun2026MultiscaleBulk}
+(covering $k > \frac{1}{2}$), Corollary~\ref{cor:subcritical} completes the
+global RH-only discrete horizontal negative-moment suite across all $k > 0$.
+\end{remark}
+
 Table~\ref{tab:comparison} summarizes the improvement of
-Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} over prior
-conditional estimates.
+Theorem~\ref{thm:micro-window}, Corollary~\ref{cor:endpoint}, and
+Corollary~\ref{cor:subcritical} over prior conditional estimates.
 
 \begin{table}[htbp]
 \centering
-\caption{Comparison of RH-conditional bounds for $I_{-\frac{1}{2}}(\delta, T)$,
-$\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$, and
-$\PP_*(W_\delta > V)$ in the micro-window $c L_T^{-1} \le \delta \le \frac{1}{2}$,
-where $L_T = \log T$, $L_k = \log_k T$, $L_\delta = \log(1/\delta)$, and
-$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$.
-See the remark following Theorem~\ref{thm:micro-window} regarding the
-concurrent independent continuous bound~\cite{LuoZhangSong2026}.}
+\caption{Comparison of RH-conditional bounds for $I_{-k}$,
+$\mathcal{M}_{-k}^{\mathrm{hor}}$, $J_{-k}^{\mathrm{hor}}$,
+and $\PP_*(W_\delta > V)$ on $c L_T^{-1} \le \delta \le \frac{1}{2}$,
+with $L_T = \log T$, $L_k = \log_k T$, $L_\delta = \log(1/\delta)$,
+and $W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$.
+See the remarks after Theorem~\ref{thm:micro-window} and
+Corollary~\ref{cor:subcritical} regarding~\cite{LuoZhangSong2026}
+and~\cite{BuiFloreaHeycock2026}.}
 \label{tab:comparison}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -340,6 +379,8 @@ Observable & Shift / Level Regime & Previous RH Bound & Present Work (RH only) \
 $I_{-\frac{1}{2}}(\delta, T)$ & $\delta \ge C L_2^{8+\varepsilon} L_T^{-1}$ & $\ll \delta^{-\frac{1}{4}}$ \cite{BuiFlorea2024} & $\ll_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
 $I_{-\frac{1}{2}}(\delta, T)$ & $c L_T^{-1} \le \delta \ll L_2^{8+\varepsilon} L_T^{-1}$ & $\exp\bigl(C L_2 (L_3/L_4)^2\bigr)$ \cite{BuiFloreaHeycock2026} & $\asymp_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}, sharp) \\
 $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$ & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_c T L_T \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
+$I_{-k}(\delta, T)$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll_k \delta^{-k^2}$ \cite{BuiFloreaHeycock2026} & $\ll_{c,k} \delta^{-k^2}$ (Cor.~\ref{cor:subcritical}, $T_3(c)$ indep.\ of $k$) \\
+$\mathcal{M}_{-k}^{\mathrm{hor}},\, J_{-k}^{\mathrm{hor}}$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_{c,k} T L_T \delta^{-k^2}$, $T L_T \delta^{2k-k^2}$ (Cor.~\ref{cor:subcritical}) \\
 $\PP(W_\delta > V)$ & $V = \kappa L_\delta$, $\kappa \in [\kappa_0, \frac{1}{2})$ & $\ll L_\delta^{-\frac{1}{2}} e^{-V^2/L_\delta}$ \cite{BuiFloreaHeycock2026} & $\ll_{c,\kappa_0} L_\delta^{-\frac{1}{2}} e^{-V^2/L_\delta}$ (Cor.~\ref{cor:endpoint}) \\
 $\PP_*(W_\delta > V)$ & $V = \frac{1}{2} L_\delta$, $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll \delta^{\frac{1}{4}-\varepsilon_1}$ ($\PP$ only) \cite{BuiFloreaHeycock2026} & $\ll_{c,\kappa_0} L_\delta^{-\frac{1}{2}} \delta^{\frac{1}{4}}$ ($\PP,\PP_0$; Cor.~\ref{cor:endpoint}) \\
 \bottomrule
@@ -1502,25 +1543,29 @@ uniformly across $[V_0, C_* L_T]$, and integrating against $e^V$ gives
 $\ll \int_{V_0}^\infty e^{-V/\log V}\dd V \le \varepsilon$ for large $T_{71}$.
 \end{proof}
 
-\section{Final Assembly and Proofs of Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint}}\label{sec:assembly}
+\section{Final Assembly and Proofs of Theorem~\ref{thm:micro-window} and Corollaries~\ref{cor:endpoint}--\ref{cor:subcritical}}\label{sec:assembly}
 
 \emph{Proof strategy roadmap.}
 All analytic pieces are now in place; this final section assembles them into
-Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} across the
-entire shift range $c L_T^{-1} \le \delta \le \frac{1}{2}$. First,
-Lemma~\ref{lem:range2-alg} records three exact algebraic identities that govern
-the intermediate Fubini Gaussian integral, the closed endpoint $\kappa = \frac{1}{2}$
-inequality, and the $u$-cancellation in Proposition~\ref{prop:seam-c}. Next,
+Theorem~\ref{thm:micro-window}, Corollary~\ref{cor:endpoint}, and
+Corollary~\ref{cor:subcritical} across the entire shift range
+$c L_T^{-1} \le \delta \le \frac{1}{2}$. First, Lemma~\ref{lem:range2-alg}
+records three exact algebraic identities that govern the intermediate Fubini
+Gaussian integral, the closed endpoint $\kappa = \frac{1}{2}$ inequality, and
+the $u$-cancellation in Proposition~\ref{prop:seam-c}. Next,
 Proposition~\ref{prop:bfh-aux-large} supplies the auxiliary multi-scale barrier
 bounds (extending~\cite[Lemmas~6.1, 6.2, 6.5]{BuiFloreaHeycock2026} to $\PP_0$
 via Proposition~\ref{prop:localized-mvt}) and the large-shift regime
 $\delta L_T \ge L_2^{13}$ (extending~\cite[\S3]{BuiFloreaHeycock2026} to $\PP_0$
-via Theorem~\ref{thm:rational-mvt}(3)). Finally, indexing the lower-barrier
-unit bins from the right by $W = c_\ell + m$ makes the summation indices
-independent of $V$, allowing both Corollary~\ref{cor:endpoint} (pointwise at
+via Theorem~\ref{thm:rational-mvt}(3)). Indexing the lower-barrier unit bins
+from the right by $W = c_\ell + m$ makes the summation indices independent of
+$V$, allowing both Corollary~\ref{cor:endpoint} (pointwise at
 $\kappa \le \frac{1}{2}$) and Theorem~\ref{thm:micro-window} (via Fubini over
 $V \in [\frac{1}{8} L_\delta, 60 L_2]$ plus Propositions~\ref{prop:seam-c},
-\ref{prop:bf-littlewood}, and~\ref{prop:bfh-lem71}) to close cleanly.
+\ref{prop:bf-littlewood}, and~\ref{prop:bfh-lem71}) to close cleanly. Finally,
+Corollary~\ref{cor:subcritical} follows directly from Theorem~\ref{thm:micro-window}
+and Corollary~\ref{cor:endpoint} by a three-region pointwise majorization and an
+elementary integer Gaussian sum bound.
 
 \begin{lemma}[Fubini Completion, Endpoint $\kappa \le \frac{1}{2}$, and $u$-Cancellation]\label{lem:range2-alg}
 For all $V, u, R \in \R$ and $L_\delta > 0$:
@@ -1766,6 +1811,114 @@ by $N(T, 2T) \le T L_T$ (from the Riemann--von Mangoldt upper bound) gives
 gives~\eqref{eq:thm2-jhor}.
 \end{proof}
 
+\begin{proof}[Proof of Corollary~\ref{cor:subcritical}]
+\emph{Design rationale.} A naive layer-cake integration of
+Corollary~\ref{cor:endpoint} alone cannot control the tail $W_\delta > \frac{1}{2} L_\delta$
+(where Corollary~\ref{cor:endpoint} stops), nor does Corollary~\ref{cor:endpoint}
+apply at $V \to 0^+$. However, the subcritical Gaussian integrand
+$e^{2k V - V^2 / L_\delta} = \delta^{-k^2} e^{-(V - k L_\delta)^2 / L_\delta}$
+peaks strictly inside $(\frac{k}{2} L_\delta, \frac{1}{2} L_\delta)$ at
+$V = k L_\delta$, while for $W_\delta > \frac{1}{2} L_\delta$ the inequality
+$2k < 1$ forces $e^{2k W_\delta} \le \delta^{\frac{1}{2} - k} e^{W_\delta}$
+with strict power slack $(k - \frac{1}{2})^2 > 0$ against Theorem~\ref{thm:micro-window}.
+Partitioning into the three regions $W_\delta \le \frac{k}{2} L_\delta$,
+unit-step slices on $(\frac{k}{2} L_\delta, \frac{1}{2} L_\delta]$, and
+$W_\delta > \frac{1}{2} L_\delta$ therefore handles continuous integrals and
+discrete zero sums identically without invoking layer-cake Fubini, and leaves
+the height threshold $T_3(c)$ strictly independent of $k$.
+
+Fix $c > 0$. Let $(C_1, T_1)$ be the constants from Theorem~\ref{thm:micro-window},
+let $T_2 = T_2(c) \ge 100$ be the $\kappa_0$-independent threshold from
+Corollary~\ref{cor:endpoint}, and let $T_N \ge 100$ be the Riemann--von Mangoldt
+threshold above which $0 < N(T, 2T) \le T L_T$. Set
+$T_3 = T_3(c) := \max(T_1, T_2, T_N) \ge 100$, which depends only on $c$ and is
+strictly independent of $k$.
+
+Now fix $k \in (0, \frac{1}{2})$, apply Corollary~\ref{cor:endpoint} with
+$\kappa_0 := \frac{k}{2} \in (0, \frac{1}{4})$ to obtain $C_2 = C_2(c, \frac{k}{2}) > 0$,
+and let $T \ge T_3$ and $c L_T^{-1} \le \delta \le \frac{1}{2}$. Since
+$\delta \le \frac{1}{2}$, we have $L_\delta = \log(1/\delta) \ge \log 2 > 0$.
+Under RH, $\zeta(\frac{1}{2} + \delta + it) \neq 0$ for all $t \in \R$, so
+$\lvert\zeta(\frac{1}{2} + \delta + it)\rvert^{-2k} = e^{2k W_\delta(t)}$.
+Set $N := \lfloor(\frac{1}{2} - \frac{k}{2}) L_\delta\rfloor \in \N$ and
+$V_m := \frac{k}{2} L_\delta + m$ for $0 \le m \le N$; note that every $V_m$
+satisfies $\frac{k}{2} L_\delta \le V_m \le \frac{1}{2} L_\delta$. We claim that
+for every $w \in \R$,
+\begin{equation}\label{eq:subcrit-pointwise}
+  e^{2k w}
+  \le \delta^{-k^2}
+      + \sum_{m=0}^{N} e^{2k} e^{2k V_m}\,\mathbf{1}_{\{V_m < w\}}
+      + \delta^{\frac{1}{2} - k} e^{w}.
+\end{equation}
+Indeed, all three terms on the right-hand side of~\eqref{eq:subcrit-pointwise}
+are nonnegative, and:
+\begin{enumerate}
+  \item \emph{(Region~1: $w \le \frac{k}{2} L_\delta$.)}
+  Since $k > 0$, $2k w \le k^2 L_\delta$, so $e^{2k w} \le e^{k^2 L_\delta} = \delta^{-k^2}$.
+  \item \emph{(Region~2: $\frac{k}{2} L_\delta < w \le \frac{1}{2} L_\delta$.)}
+  Let $m_0 := \lceil w - \frac{k}{2} L_\delta \rceil - 1 \in \N$. Then
+  $m_0 < w - \frac{k}{2} L_\delta \le m_0 + 1$, so $m_0 \le N$,
+  $V_{m_0} < w \le V_{m_0} + 1$, and hence
+  $e^{2k w} \le e^{2k(V_{m_0} + 1)} = e^{2k} e^{2k V_{m_0}} \mathbf{1}_{\{V_{m_0} < w\}}$.
+  \item \emph{(Region~3: $w > \frac{1}{2} L_\delta$.)}
+  Since $1 - 2k > 0$, $(1 - 2k) w > (\frac{1}{2} - k) L_\delta$, so
+  $2k w < w - (\frac{1}{2} - k) L_\delta$ and thus
+  $e^{2k w} \le \delta^{\frac{1}{2} - k} e^{w}$.
+\end{enumerate}
+
+Applying~\eqref{eq:subcrit-pointwise} at $w = W_\delta(t)$ and taking
+$\E_* \in \{\E, \E_0\}$ yields
+\[
+  \E_*\!\left[e^{2k W_\delta}\right]
+  \le \delta^{-k^2}
+      + \sum_{m=0}^{N} e^{2k} e^{2k V_m}\,\PP_*(W_\delta > V_m)
+      + \delta^{\frac{1}{2} - k}\,\E_*\!\left[e^{W_\delta}\right].
+\]
+For each $0 \le m \le N$, Corollary~\ref{cor:endpoint} at $\kappa_0 = \frac{k}{2}$
+and the exact square-completion identity
+$2k V_m - V_m^2 / L_\delta = k^2 L_\delta - (V_m - k L_\delta)^2 / L_\delta$
+give
+\[
+  e^{2k} e^{2k V_m}\,\PP_*(W_\delta > V_m)
+  \le C_2 e^{2k} \delta^{-k^2}\,L_\delta^{-\frac{1}{2}}
+      \exp\!\left(-\frac{(V_m - k L_\delta)^2}{L_\delta}\right).
+\]
+To bound the resulting integer Gaussian sum uniformly over $L_\delta \ge \log 2$,
+write $a := -\frac{k}{2} L_\delta$ so that $V_m - k L_\delta = a + m$, and let
+$m_* := \lfloor -a \rfloor \in \mathbb{Z}$, so that $a + m_* \le 0 < a + m_* + 1$.
+Since $g(u) := e^{-u^2 / L_\delta}$ is increasing on $(-\infty, 0]$ and
+decreasing on $[0, \infty)$, every integer $z < m_*$ satisfies
+$g(a + z) \le \int_{a+z}^{a+z+1} g(u)\dd u$, every integer $z > m_* + 1$
+satisfies $g(a + z) \le \int_{a+z-1}^{a+z} g(u)\dd u$, and the middle pair
+satisfies
+$g(a + m_*) + g(a + m_* + 1) = \max + \min \le 1 + \int_{a+m_*}^{a+m_*+1} g(u)\dd u$.
+Summing over an integer interval containing $\{0, \dots, N\} \cup \{m_*, m_* + 1\}$
+gives
+\[
+  \sum_{m=0}^{N} \exp\!\left(-\frac{(V_m - k L_\delta)^2}{L_\delta}\right)
+  \le 1 + \int_{-\infty}^{\infty} e^{-u^2 / L_\delta}\dd u
+  = 1 + \sqrt{\pi L_\delta},
+\]
+and multiplying by $L_\delta^{-\frac{1}{2}}$ (using $L_\delta \ge \log 2$) yields
+$L_\delta^{-\frac{1}{2}} \sum_{m=0}^N e^{-(V_m - k L_\delta)^2 / L_\delta} \le G := (\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$.
+
+Finally, for Region~3, the exact identity
+$(\frac{1}{2} - k) - \frac{1}{4} = (k - \frac{1}{2})^2 - k^2$ together with
+$0 < \delta \le \frac{1}{2} < 1$ gives
+$\delta^{\frac{1}{2} - k}\delta^{-\frac{1}{4}} = \delta^{(k - \frac{1}{2})^2}\delta^{-k^2} \le \delta^{-k^2}$.
+Combining Regions~1--3 with Theorem~\ref{thm:micro-window}(1) yields
+\[
+  I_{-k}(\delta, T)
+  \le \bigl(1 + C_2 e^{2k} G + C_1\bigr)\,\delta^{-k^2},
+\]
+proving~\eqref{eq:cor4-cont}. For the discrete average, multiplying by
+$N(T, 2T) \le T L_T$ and applying Theorem~\ref{thm:micro-window}(2) to Region~3
+yields~\eqref{eq:cor4-disc} with the same explicit form
+$C_3(c, k) = 1 + C_2(c, \frac{k}{2}) e^{2k} G + C_1(c)$, and multiplying
+\eqref{eq:cor4-disc} by $\delta^{2k} > 0$ yields~\eqref{eq:cor4-jhor}. At
+$\delta = c L_T^{-1}$, the exponent satisfies $1 - (2k - k^2) = (k - 1)^2$.
+\end{proof}
+
 \section{Formal Verification Architecture and Numerical Cross-Checks}\label{sec:verification}
 
 Every numbered theorem, corollary, proposition, and lemma in Sections~1--5 has
@@ -1777,11 +1930,10 @@ or floating-point certificates appear in any proof: every explicit constant
 ($C_{\mathrm{MV}} = 26$, $B = 60$, $7 - 8\log 8$, $60 / (4.04 e) > 5$) is
 proved purely symbolically in Lean~4.
 
-The standalone repository
-\url{https://github.com/syz51/rh-critical-khalf-micro-window-mvt}
+The repository \url{https://github.com/syz51/rh-critical-khalf-micro-window-mvt}
 (Zenodo Concept DOI
 \href{https://doi.org/10.5281/zenodo.24990953}{\texttt{10.5281/zenodo.24990953}})
-organizes the 265-module transitive Lean~4 formalization into four disjoint
+organizes the 266-module transitive Lean~4 formalization into four disjoint
 proof-free specification and solution shards checked by \code{lake comparator},
 a raw-Mathlib five-minute referee showcase (\code{lean/Headline.lean}), and the
 supporting large-shift / auxiliary-barrier module
@@ -1798,19 +1950,21 @@ Proposition~\ref{prop:bfh-aux-large} as a direct dependency of Shard~4):
   \item \textbf{Shard~3} (\path{lean/StatementSeamC.lean}, 6 theorems):
   Lemma~\ref{lem:seam-c-alg} and Propositions~\ref{prop:seam-c},
   \ref{prop:bf-littlewood}, \ref{prop:bfh-lem71}.
-  \item \textbf{Shard~4} (\path{lean/StatementMain.lean}, 6 theorems):
+  \item \textbf{Shard~4} (\path{lean/StatementMain.lean}, 9 theorems):
   Theorem~\ref{thm:micro-window}(1)--(3), Corollary~\ref{cor:endpoint}
-  (continuous and discrete), and Lemma~\ref{lem:range2-alg}.
+  (continuous and discrete), Corollary~\ref{cor:subcritical}(1)--(3), and
+  Lemma~\ref{lem:range2-alg}.
 \end{itemize}
-In continuous integration (\code{.github/workflows/verify.yml}), all 25
-comparator-checked theorems, their transitive dependencies (including
-Proposition~\ref{prop:bfh-aux-large}), and the 3 raw-Mathlib headline theorems
-in \code{lean/Headline.lean} are verified across five independent Lean~4 kernels
-in three programming languages: (1)~the official C++ Lean kernel
-(\code{lake build --wfail}, \code{leanchecker}, \code{leanchecker-paranoid},
-and \code{bwrap}-sandboxed \code{lake comparator}); (2)~the Rust external
-checker \code{nanoda_bin}; (3)~the Aeneas-verified Rust checker
-\code{con-ron --verified}; (4)~the Lean FRO verified checker
+In continuous integration (\path{.github/workflows/verify.yml}, path-filtered to
+\path{lean/**}, paired with \path{.github/workflows/verify-paper-flint.yml} for
+FLINT and Tectonic builds), all 28 comparator-checked theorems, their transitive
+dependencies (including Proposition~\ref{prop:bfh-aux-large}), and the 4
+raw-Mathlib headline theorems in \path{lean/Headline.lean} are verified across
+five independent Lean~4 kernels in three programming languages: (1)~the official
+C++ Lean kernel (\code{lake build --wfail}, \code{leanchecker},
+\code{leanchecker-paranoid}, and \code{bwrap}-sandboxed \code{lake comparator});
+(2)~the Rust external checker \code{nanoda_bin}; (3)~the Aeneas-verified Rust
+checker \code{con-ron --verified}; (4)~the Lean FRO verified checker
 \code{con-leche --verified}; and (5)~the pure-Lean kernel
 \code{lean4lean --fresh}. A complete 1-to-1 theorem map and a full statement
 representation audit (confirming zero avoidable weakenings) appear in
@@ -1819,8 +1973,10 @@ representation audit (confirming zero avoidable weakenings) appear in
 As an independent numerical sanity check outside the logical trusted computing
 base, the script \code{scripts/verify_flint.py} runs pure 65- and 95-digit
 FLINT/Arb ball arithmetic and exact rational checks across every quantitative
-constant in Sections~2--4 (including a 95-digit Chebyshev degree-48 midpoint
-Bernstein benchmark); Table~\ref{tab:flint} lists the certified enclosures.
+constant in Sections~2--5 (including a 95-digit Chebyshev degree-48 midpoint
+Bernstein benchmark and the subcritical Gaussian sum constant
+$(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$); Table~\ref{tab:flint} lists the
+certified enclosures.
 
 \begin{table}[htbp]
 \centering
@@ -1840,6 +1996,7 @@ Multi-scale $h_8, h_6$ min. & $7 - 8\log 8$ and $5 - 6\log 6$ & $-9.6355323334\l
 Case~A slope ($B = 60$) & $60 / (4.04\,e)$ & $5.4635560570\ldots > 5$ \\
 Case~B Taylor ($V = 1$) & $\frac{8}{7}(e/8)^{2V} / (\frac{1}{2} e^{-V/4})$ & $0.3388477084\ldots < 1$ \\
 10-prime $N=6$ MGF & $\E_r[\lvert E_6(\frac{1}{2} P)\rvert^2] / e^{\frac{1}{4}\sigma_P^2}$ & $0.9933558369\ldots < 1$ \\
+Subcritical Cor.~\ref{cor:subcritical} & $(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$; slack $(k-\frac{1}{2})^2$; $1-(2k-k^2)$ & $2.9735762596\ldots$; exact $(k-1)^2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
