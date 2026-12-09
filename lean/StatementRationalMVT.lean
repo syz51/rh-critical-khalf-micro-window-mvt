@@ -6,6 +6,7 @@ SPDX-License-Identifier: Apache-2.0
 import MicroWindow.RationalMVT.RatDefs
 import FormalMath.Zeta23.Defs.Counting
 import FormalMath.Zeta23.Defs.Core
+import FormalMath.Zeta23.Statement.SeamClosed
 import Mathlib.Tactic
 
 /-!
