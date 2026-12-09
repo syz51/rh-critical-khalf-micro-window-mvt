@@ -2,12 +2,9 @@
   "challenge_module": "StatementSeamC",
   "solution_module": "SolutionSeamC",
   "theorem_names": [
-    "MicroWindow.Paper.lem_seam_c_case_a_slope_and_taylor",
     "MicroWindow.Paper.prop41_seam_c_cont",
     "MicroWindow.Paper.prop41_seam_c_disc",
-    "MicroWindow.Paper.prop_bf_lemma22_pointwise_littlewood",
-    "MicroWindow.Paper.prop_bfh_lemma71_tail_cont",
-    "MicroWindow.Paper.prop_bfh_lemma71_tail_disc"
+    "MicroWindow.Paper.prop43_bfh_lemma71_tail_disc"
   ],
   "permitted_axioms": [
     "propext",

@@ -1,24 +1,24 @@
 # Lean 4 Formalization (`lean/`)
 
-End-to-end pure-Mathlib Lean 4 formalization (`leanprover/lean4:v4.36.0`) of all theorems, corollaries, propositions, and lemmas in [`paper/rh-critical-khalf-micro-window-mvt.pdf`](../paper/rh-critical-khalf-micro-window-mvt.pdf), with zero `sorry` in proof modules and zero custom axioms (`propext`, `Classical.choice`, `Quot.sound` only).
+End-to-end pure-Mathlib Lean 4 formalization (`leanprover/lean4:v4.36.0`) of every numbered theorem, corollary, proposition, and lemma in [`paper/rh-critical-khalf-micro-window-mvt.pdf`](../paper/rh-critical-khalf-micro-window-mvt.pdf), with zero `sorry` in proof modules and zero custom axioms (`propext`, `Classical.choice`, `Quot.sound` only).
 
 ## Audit Entry Points
 
-1. **[`Headline.lean`](Headline.lean)** — Five-minute referee showcase stating Theorem 1.1, Theorem 1.2, Corollary 1.3, and Corollary 1.4 directly in raw Mathlib primitives (`RiemannHypothesis`, `riemannZeta`, `MeasureTheory.integral`, `MeasureTheory.volume`, `Finset.sum`, `Nat.Coprime`, `ArithmeticFunction.vonMangoldt`), plus a concrete non-vacuity witness.
-2. **[`INDEX.md`](INDEX.md)** — Complete 1-to-1 map from every printed PDF result to all 28 comparator-checked theorems and all 4 raw-Mathlib headline theorems.
+1. **[`Headline.lean`](Headline.lean)** — Five-minute referee showcase stating Theorem 1.1, Corollary 1.2, Corollary 1.3, and the supporting engine Proposition 2.1 directly in raw Mathlib primitives (`RiemannHypothesis`, `riemannZeta`, `MeasureTheory.integral`, `MeasureTheory.volume`, `Finset.sum`, `Nat.Coprime`, `ArithmeticFunction.vonMangoldt`), plus a concrete instantiation witness exercising all `RiemannHypothesis`-conditional conclusions at explicit parameter values.
+2. **[`INDEX.md`](INDEX.md)** — Two-table verification map separating **Table A** (10 distinct new/extended results / 13 comparator-checked declarations) from **Table B** (known literature results formalized from Mathlib for completeness).
 3. **[`DEPARTURES.md`](DEPARTURES.md)** — Full statement representation audit confirming `Bucket B = 0` (zero avoidable statement weakenings).
-4. **[`VerifyAxioms.lean`](VerifyAxioms.lean)** — Prints transitive axioms for all 28 comparator-checked theorems and all 4 headline theorems.
+4. **[`VerifyAxioms.lean`](VerifyAxioms.lean)** — Prints transitive axioms for all 13 comparator-checked declarations and all 4 raw-Mathlib showcase declarations.
 
 ## Four-Shard Comparator Architecture
 
-To keep external specification checking fast and transparent, the 28 main declarations are partitioned into four disjoint proof-free specification shards matched definitionally against their proof shards by sandboxed `lake comparator`:
+To keep external specification checking fast and transparent, the 10 distinct new/extended analytic results (13 comparator-checked Lean declarations) are partitioned into four disjoint proof-free specification shards matched definitionally against their proof shards by sandboxed `lake comparator`:
 
-- **Shard 1 (`comparator-rational-mvt.json`, 6 theorems):** [`StatementRationalMVT.lean`](StatementRationalMVT.lean) ↔ [`SolutionRationalMVT.lean`](SolutionRationalMVT.lean)
-- **Shard 2 (`comparator-localization-seams.json`, 7 theorems):** [`StatementLocalizationSeams.lean`](StatementLocalizationSeams.lean) ↔ [`SolutionLocalizationSeams.lean`](SolutionLocalizationSeams.lean)
-- **Shard 3 (`comparator-seam-c.json`, 6 theorems):** [`StatementSeamC.lean`](StatementSeamC.lean) ↔ [`SolutionSeamC.lean`](SolutionSeamC.lean)
-- **Shard 4 (`comparator-main.json`, 9 theorems):** [`StatementMain.lean`](StatementMain.lean) ↔ [`SolutionMain.lean`](SolutionMain.lean)
+- **Shard 1 (`comparator-rational-mvt.json`, 1 result / 1 declaration):** [`StatementRationalMVT.lean`](StatementRationalMVT.lean) ↔ [`SolutionRationalMVT.lean`](SolutionRationalMVT.lean)
+- **Shard 2 (`comparator-localization-seams.json`, 4 results / 4 declarations):** [`StatementLocalizationSeams.lean`](StatementLocalizationSeams.lean) ↔ [`SolutionLocalizationSeams.lean`](SolutionLocalizationSeams.lean)
+- **Shard 3 (`comparator-seam-c.json`, 2 results / 3 declarations):** [`StatementSeamC.lean`](StatementSeamC.lean) ↔ [`SolutionSeamC.lean`](SolutionSeamC.lean)
+- **Shard 4 (`comparator-main.json`, 3 main results / 5 declarations):** [`StatementMain.lean`](StatementMain.lean) ↔ [`SolutionMain.lean`](SolutionMain.lean)
 
-All 266 transitive library modules live under `MicroWindow/` (116 core proof modules) together with vendored pure-Mathlib analytic prerequisites (`FormalMath/`, `HardGapBarrier1/`, `OpenAI/`, `Foundations/`). See [`NOTICE`](NOTICE) and [`LICENSE-APACHE`](LICENSE-APACHE) for third-party Apache-2.0 attributions.
+All 266 transitive library modules live under `MicroWindow/` (116 core proof modules, including known prerequisites formalized for completeness and listed in Table B of [`INDEX.md`](INDEX.md)) together with vendored pure-Mathlib analytic prerequisites (`FormalMath/`, `HardGapBarrier1/`, `OpenAI/`, `Foundations/`). See [`NOTICE`](NOTICE) and [`LICENSE-APACHE`](LICENSE-APACHE) for third-party Apache-2.0 attributions.
 
 ## Local Verification
 

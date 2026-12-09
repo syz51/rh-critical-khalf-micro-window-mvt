@@ -3,7 +3,6 @@ Copyright (c) 2026 Yizhe Sun. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 SPDX-License-Identifier: Apache-2.0
 -/
-import MicroWindow.AlgebraicCore
 import MicroWindow.Localization.Main
 import MicroWindow.SeamAB.Main
 import Mathlib.Tactic
@@ -11,7 +10,7 @@ import Mathlib.Tactic
 /-!
 # Certified Solution — Shard 2: Localized Mean Values & Multi-Scale Lower Barriers (`SolutionLocalizationSeams`)
 
-Zero-`sorry`, zero-custom-axiom implementation of all seven theorems declared in
+Zero-`sorry`, zero-custom-axiom implementation of all four theorems declared in
 `StatementLocalizationSeams.lean`.
 -/
 
@@ -108,41 +107,6 @@ theorem prop34_seam_b_multiscale_both {c B C0 : ℝ} (hc : 0 < c) (hB : 1 ≤ B)
           C * (Real.sqrt (L_delta δ))⁻¹ *
             Real.exp (-(u ^ 2 / L_delta δ) - W - W / (2 * Real.log W) + C' * (z_bfh ℓ T) ^ 2) :=
   (f141_seam_ab_master hc hB hC0).2.2
-
-theorem lem_rational_lg_exponent_slack (δ_l L₂ L_T T : ℝ)
-    (hδ : 0 < δ_l) (hT : 1 < T) :
-    let a_l := 1 - 2 * δ_l - 5 * L₂ / L_T
-    (a_l + (1 / 2 : ℝ) * δ_l) + (1 / 2 : ℝ) * δ_l = 1 - δ_l - 5 * L₂ / L_T
-    ∧ (a_l + (1 / 2 : ℝ) * δ_l) + (3 / 2 : ℝ) * ((1 / 2 : ℝ) * δ_l) =
-        1 - (3 / 4 : ℝ) * δ_l - 5 * L₂ / L_T
-    ∧ T ^ (a_l + (1 / 2 : ℝ) * δ_l) * (T ^ ((1 / 2 : ℝ) * δ_l)) ^ (3 / 2 : ℝ) =
-        T ^ (1 - (3 / 4 : ℝ) * δ_l - 5 * L₂ / L_T)
-    ∧ T ^ (1 - (3 / 4 : ℝ) * δ_l - 5 * L₂ / L_T) < T ^ (1 - 5 * L₂ / L_T) :=
-  MicroWindow.rational_lg_exponent_slack δ_l L₂ L_T T hδ hT
-
-theorem lem_moment_to_exp_and_split :
-    (∀ (t μ : ℝ) (q : ℕ), 0 ≤ t → 0 < μ → 1 ≤ q →
-      t ^ (2 * q) ≤ ((2 * (q : ℝ)) / (Real.exp 1 * μ)) ^ (2 * q) * Real.exp (μ * t))
-    ∧ (∀ (t h μ : ℝ) (q : ℕ), 0 ≤ t → 0 ≤ h → 0 < μ → 1 ≤ q →
-      4 * (q : ℝ) * h * t ^ (2 * q - 1) ≤
-        2 * Real.exp 1 * μ * h * ((2 * (q : ℝ)) / (Real.exp 1 * μ)) ^ (2 * q) *
-          Real.exp (μ * t))
-    ∧ (∀ A_p A_m B_p B_m : ℝ,
-      A_p * B_p - A_m * B_m =
-        (A_p - A_m) * ((B_p + B_m) / 2) + ((A_p + A_m) / 2) * (B_p - B_m))
-    ∧ (∀ w₀ C₁ z_l : ℝ, 0 < C₁ → 0 < z_l →
-      (let μ := w₀ / (2 * C₁ * z_l ^ 2);
-        -μ * w₀ + C₁ * z_l ^ 2 * (μ + μ ^ 2) ≤
-          -w₀ ^ 2 / (8 * C₁ * z_l ^ 2) + (C₁ / 2) * z_l ^ 2)) :=
-  MicroWindow.moment_to_exp_and_split_identity
-
-theorem lem_multiscale_h_min_and_rj :
-    (∀ c m : ℝ, 0 < c → 0 < m → c - 1 - c * Real.log c ≤ m - 1 - c * Real.log m)
-    ∧ (∀ m : ℝ, 0 < m → (7 : ℝ) - 8 * Real.log 8 ≤ m - 1 - 8 * Real.log m)
-    ∧ (∀ m : ℝ, 0 < m → (5 : ℝ) - 6 * Real.log 6 ≤ m - 1 - 6 * Real.log m)
-    ∧ (∀ r J : ℕ, 1 ≤ r → r < J →
-      (r + 1) * (J - r) = J + r * (J - 1 - r) ∧ J ≤ (r + 1) * (J - r)) :=
-  MicroWindow.multiscale_h_min_and_rj_bound
 
 end
 

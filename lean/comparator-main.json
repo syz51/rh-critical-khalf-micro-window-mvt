@@ -2,15 +2,11 @@
   "challenge_module": "StatementMain",
   "solution_module": "SolutionMain",
   "theorem_names": [
-    "MicroWindow.Paper.thm2_micro_window_cont",
-    "MicroWindow.Paper.thm2_micro_window_disc",
-    "MicroWindow.Paper.thm2_micro_window_Jhor",
-    "MicroWindow.Paper.cor3_endpoint_kappa_half_cont",
-    "MicroWindow.Paper.cor3_endpoint_kappa_half_disc",
-    "MicroWindow.Paper.cor4_subcritical_cont",
-    "MicroWindow.Paper.cor4_subcritical_disc",
-    "MicroWindow.Paper.cor4_subcritical_Jhor",
-    "MicroWindow.Paper.lem_range2_fubini_and_endpoint_algebra"
+    "MicroWindow.Paper.thm1_micro_window_cont",
+    "MicroWindow.Paper.thm1_micro_window_disc",
+    "MicroWindow.Paper.cor2_endpoint_kappa_half_cont",
+    "MicroWindow.Paper.cor2_endpoint_kappa_half_disc",
+    "MicroWindow.Paper.cor3_subcritical_disc"
   ],
   "permitted_axioms": [
     "propext",

@@ -8,7 +8,7 @@ import MicroWindow.SeamC.BFHLemma21Uniform
 /-!
 # the micro-window Seam (c) — BF Lemma 2.2: Pointwise Littlewood Ceiling under RH (`BFLemma22`)
 
-100% pure-Mathlib proof of Bettin–Fazzari (`2302.07226v1`) Lemma 2.2 under `RiemannHypothesis`:
+100% pure-Mathlib proof of Bui–Florea (`2302.07226v1`) Lemma 2.2 under `RiemannHypothesis`:
 1. `bf_lemma22_sharp`: for `c > 0`, there exist `C_BF, T_BF > 0` such that under `RiemannHypothesis`,
    for all `T ≥ T_BF`, `c / L_T T ≤ δ ≤ 1/2`, and `t ∈ [T, 2T]`:
    `W_delta δ t ≤ C_BF * (L_T T / L_2 T) * (1 + Z_lam (δ * L_2 T))`.

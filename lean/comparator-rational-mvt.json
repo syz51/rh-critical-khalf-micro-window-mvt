@@ -2,12 +2,7 @@
   "challenge_module": "StatementRationalMVT",
   "solution_module": "SolutionRationalMVT",
   "theorem_names": [
-    "MicroWindow.Paper.thm1_rational_mv_frequency_gap",
-    "MicroWindow.Paper.thm1_rational_mv_mvt",
-    "MicroWindow.Paper.thm1_steinhaus_second_moment",
-    "MicroWindow.Paper.thm1_rational_lg_mvt_Ncount",
-    "MicroWindow.Paper.thm1_rational_lg_mvt_rvm",
-    "MicroWindow.Paper.thm1_rational_lg_mvt_E0"
+    "MicroWindow.Paper.prop21_rational_lg_mvt"
   ],
   "permitted_axioms": [
     "propext",

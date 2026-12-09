@@ -8,48 +8,40 @@ import Headline
 /-!
 # Standard-Axiom Audit (`VerifyAxioms.lean`)
 
-Prints the exact axiom footprint of all 28 comparator-verified theorems and all 4 raw-Mathlib
-headline theorems (expected subset of `{propext, Classical.choice, Quot.sound}`).
+Prints the exact axiom footprint of all 13 comparator-verified analytic declarations
+(10 distinct new/extended results), all 4 raw-Mathlib showcase declarations, and
+the 3 Table B known literature results formalized for completeness
+(expected subset of `{propext, Classical.choice, Quot.sound}`).
 -/
 
--- Shard 1: Rational MVT
-#print axioms MicroWindow.Paper.thm1_rational_mv_frequency_gap
-#print axioms MicroWindow.Paper.thm1_rational_mv_mvt
-#print axioms MicroWindow.Paper.thm1_steinhaus_second_moment
-#print axioms MicroWindow.Paper.thm1_rational_lg_mvt_Ncount
-#print axioms MicroWindow.Paper.thm1_rational_lg_mvt_rvm
-#print axioms MicroWindow.Paper.thm1_rational_lg_mvt_E0
+-- Shard 1: RH Rational Landau–Gonek MVT (Proposition 2.1)
+#print axioms MicroWindow.Paper.prop21_rational_lg_mvt
 
--- Shard 2: Localized Mean Values & Multi-Scale Lower Barriers
+-- Shard 2: Localized Mean Values & Multi-Scale Lower Barriers (Lemma 3.1, Propositions 3.2–3.4)
 #print axioms MicroWindow.Paper.lem31_bernstein_deriv
 #print axioms MicroWindow.Paper.prop32_localized_mvt_both
 #print axioms MicroWindow.Paper.prop33_seam_a_moment_tilt_both
 #print axioms MicroWindow.Paper.prop34_seam_b_multiscale_both
-#print axioms MicroWindow.Paper.lem_rational_lg_exponent_slack
-#print axioms MicroWindow.Paper.lem_moment_to_exp_and_split
-#print axioms MicroWindow.Paper.lem_multiscale_h_min_and_rj
 
--- Shard 3: Seam (c) & Extreme Tails
-#print axioms MicroWindow.Paper.lem_seam_c_case_a_slope_and_taylor
+-- Shard 3: Fixed-Cutoff Holomorphic Tilt & Discrete Extreme Tail (Propositions 4.1, 4.3)
 #print axioms MicroWindow.Paper.prop41_seam_c_cont
 #print axioms MicroWindow.Paper.prop41_seam_c_disc
-#print axioms MicroWindow.Paper.prop_bf_lemma22_pointwise_littlewood
-#print axioms MicroWindow.Paper.prop_bfh_lemma71_tail_cont
-#print axioms MicroWindow.Paper.prop_bfh_lemma71_tail_disc
+#print axioms MicroWindow.Paper.prop43_bfh_lemma71_tail_disc
 
--- Shard 4: Headline Micro-Window Moments & Endpoint κ = 1/2
-#print axioms MicroWindow.Paper.thm2_micro_window_cont
-#print axioms MicroWindow.Paper.thm2_micro_window_disc
-#print axioms MicroWindow.Paper.thm2_micro_window_Jhor
-#print axioms MicroWindow.Paper.cor3_endpoint_kappa_half_cont
-#print axioms MicroWindow.Paper.cor3_endpoint_kappa_half_disc
-#print axioms MicroWindow.Paper.cor4_subcritical_cont
-#print axioms MicroWindow.Paper.cor4_subcritical_disc
-#print axioms MicroWindow.Paper.cor4_subcritical_Jhor
-#print axioms MicroWindow.Paper.lem_range2_fubini_and_endpoint_algebra
+-- Shard 4: Main Results (Theorem 1.1, Corollary 1.2, Corollary 1.3)
+#print axioms MicroWindow.Paper.thm1_micro_window_cont
+#print axioms MicroWindow.Paper.thm1_micro_window_disc
+#print axioms MicroWindow.Paper.cor2_endpoint_kappa_half_cont
+#print axioms MicroWindow.Paper.cor2_endpoint_kappa_half_disc
+#print axioms MicroWindow.Paper.cor3_subcritical_disc
 
--- Headline raw-Mathlib showcase
-#print axioms MicroWindow.Headline.headline_rational_mv_and_lg_mvt
+-- Raw-Mathlib referee showcase
 #print axioms MicroWindow.Headline.headline_rh_critical_khalf_micro_window
 #print axioms MicroWindow.Headline.headline_endpoint_kappa_half_large_deviations
-#print axioms MicroWindow.Headline.headline_subcritical_moments
+#print axioms MicroWindow.Headline.headline_subcritical_discrete_moments
+#print axioms MicroWindow.Headline.headline_rh_rational_lg_mvt
+
+-- Table B: Known literature results formalized for completeness (axiom-audited, excluded from novel counts)
+#print axioms MicroWindow.SeamC.bf_lemma22_pointwise_littlewood
+#print axioms MicroWindow.SeamC.bfh_lemma71_tail_integral_cont
+#print axioms MicroWindow.Main.f141_corollary4_subcritical_cont

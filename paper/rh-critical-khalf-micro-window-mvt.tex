@@ -64,23 +64,24 @@ $\zeta(\frac{1}{2} + \delta + it)$ across $c(\log T)^{-1} \le \delta \le \frac{1
 for every fixed $c > 0$.
 Uniformly for $T \ge T_1(c)$ and $c(\log T)^{-1} \le \delta \le \frac{1}{2}$,
 we prove $I_{-\frac{1}{2}}(\delta, T) \ll_c \delta^{-\frac{1}{4}}$ (matching
-Gonek's RH lower bound),
-$\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{-\frac{1}{4}}$,
-and $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{\frac{3}{4}}$.
+Gonek's RH lower bound) and
+$\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{-\frac{1}{4}}$
+(so $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{\frac{3}{4}}$).
 We also close the critical endpoint $\kappa = \frac{1}{2}$ of the
 Bui--Florea--Heycock Gaussian large-deviation upper bound for
 $W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$ on
 $[\kappa_0 L_\delta, \frac{1}{2} L_\delta]$ for both continuous and discrete
 zero averages, with $T_2(c)$ independent of $\kappa_0 \in (0, \frac{1}{2})$.
 As a corollary for all $0 < k < \frac{1}{2}$ (with $T_3(c)$ independent of $k$),
-we deduce both $I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$ (due to
-Bui--Florea--Heycock) and the new multiplicity-weighted discrete horizontal
-bounds $\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{-k^2}$
-and $J_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{2k - k^2}$.
-The proof introduces Rational Montgomery--Vaughan and RH Rational Landau--Gonek
-mean value theorems, a Bernstein-derivative localized moment-tilt method, and a
-fixed-cutoff holomorphic Taylor tilt. Every numbered result is formally verified
-in Lean~4 from Mathlib.
+we deduce the new multiplicity-weighted discrete horizontal bound
+$\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{-k^2}$
+(hence $J_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{2k - k^2}$),
+while recovering the continuous bound $I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$
+of Bui--Florea--Heycock with $T_3(c)$ independent of $k$.
+The proof extends the RH Landau--Gonek mean value theorem to reduced rational
+Dirichlet polynomials and combines it with a Bernstein-derivative localized
+moment-tilt method and a fixed-cutoff holomorphic Taylor tilt. Every numbered
+result is formally verified in Lean~4 from Mathlib.
 \end{abstract}
 
 \maketitle
@@ -205,54 +206,13 @@ with the product Haar probability measure $\PP_r$ and expectation $\E_r$),
 extended completely multiplicatively to positive rationals by
 $X(m/n) := \prod_p X(p)^{v_p(m) - v_p(n)}$. For any rational Dirichlet
 polynomial $H(t) = \sum_{r \in \mathcal{R}} c_r r^{-it}$, its random model is
-$\widehat{H} := \sum_{r \in \mathcal{R}} c_r X(r)$.
+$\widehat{H} := \sum_{r \in \mathcal{R}} c_r X(r)$; by unique prime
+factorization in $\Q_{>0}$ and independence of the unit-circle phases
+$\{X(p)\}$, one has the standard orthogonality identity
+$\E_r[\lvert\widehat{H}\rvert^2] = \sum_{r \in \mathcal{R}} \lvert c_r\rvert^2$.
 
-\subsection{Main Theorems}
-Our first main theorem supplies the mean-value engine for rational Dirichlet
-polynomials, which arise inevitably whenever real-part prime sums
-$Y(t) = \Re P(t)$ are localized by polynomial bump functions.
-
-\begin{theorem}[Rational Montgomery--Vaughan and Rational Landau--Gonek MVTs]\label{thm:rational-mvt}
-Let $X_1, X_2 \ge 1$ be integers, let
-\[
-  \mathcal{R}(X_1, X_2)
-  := \left\{ \frac{m}{n} \in \Q_{>0} : 1 \le m \le X_1,\ 1 \le n \le X_2,\ \gcd(m, n) = 1 \right\},
-\]
-and for arbitrary complex coefficients $\{c_r\}_{r \in \mathcal{R}(X_1, X_2)}$ set
-\[
-  H(t) := \sum_{r \in \mathcal{R}(X_1, X_2)} c_r r^{-it},
-  \qquad
-  \mathcal{E}_2 := \sum_{r \in \mathcal{R}(X_1, X_2)} \lvert c_r\rvert^2,
-  \qquad
-  L_{XT} := \log(2 X_1 X_2 T).
-\]
-\begin{enumerate}
-  \item \emph{(Unconditional Rational Montgomery--Vaughan MVT.)} For every $T > 0$,
-  \begin{equation}\label{eq:rat-mv}
-    \left\lvert \frac{1}{T}\int_T^{2T} \lvert H(t)\rvert^2 \dd t - \mathcal{E}_2 \right\rvert
-    \le 26\,\frac{X_1 X_2}{T}\,\mathcal{E}_2.
-  \end{equation}
-  \item \emph{(Steinhaus second-moment isometry.)}
-  \begin{equation}\label{eq:rat-steinhaus}
-    \E_r\bigl[\lvert \widehat{H}\rvert^2\bigr] = \mathcal{E}_2.
-  \end{equation}
-  \item \emph{(RH Rational Landau--Gonek MVT.)} Assume RH. There exists an
-  absolute constant $C > 0$ such that for all $X_1, X_2 \ge 1$, all $T \ge 10$,
-  and all complex coefficients $\{c_r\}$,
-  \begin{multline}\label{eq:rat-lg}
-    \left\lvert
-      \sum_{T < \gamma \le 2T} m(\rho)\,\lvert H(\gamma)\rvert^2
-      - \left(
-          N(T, 2T)\,\mathcal{E}_2
-          - \frac{T}{\pi}\Re\!\left(\sum_{\substack{r_1, r_2 \in \mathcal{R}(X_1, X_2) \\ r_2 = p^k r_1}} c_{r_1}\overline{c_{r_2}}\,\frac{\log p}{p^{k/2}}\right)
-        \right)
-    \right\rvert \\
-    \le C\,X_1 X_2^{\frac{3}{2}} L_{XT}^{\frac{5}{2}}\,\mathcal{E}_2.
-  \end{multline}
-\end{enumerate}
-\end{theorem}
-
-Our second main theorem resolves the critical $k = \frac{1}{2}$ continuous and
+\subsection{Main Results}
+Our main theorem resolves the critical $k = \frac{1}{2}$ continuous and
 discrete horizontal negative moments across the full uniform shift range
 $c(\log T)^{-1} \le \delta \le \frac{1}{2}$ under RH alone.
 
@@ -264,11 +224,11 @@ $\delta$ satisfying $c L_T^{-1} \le \delta \le \frac{1}{2}$,
   I_{-\frac{1}{2}}(\delta, T)
   &\le C_1\,\delta^{-\frac{1}{4}}, \label{eq:thm2-cont} \\
   \mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)
-  &\le C_1\,T L_T\,\delta^{-\frac{1}{4}}, \label{eq:thm2-disc} \\
-  J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)
-  &\le C_1\,T L_T\,\delta^{\frac{3}{4}}. \label{eq:thm2-jhor}
+  &\le C_1\,T L_T\,\delta^{-\frac{1}{4}}. \label{eq:thm2-disc}
 \end{align}
-In particular, combining~\eqref{eq:thm2-cont} with Gonek's RH lower bound~\cite{Gonek1989}
+In particular, multiplying~\eqref{eq:thm2-disc} by $\delta$ gives
+$J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \le C_1 T L_T \delta^{\frac{3}{4}}$,
+and combining~\eqref{eq:thm2-cont} with Gonek's RH lower bound~\cite{Gonek1989}
 establishes the sharp order of magnitude
 $I_{-\frac{1}{2}}(\delta, T) \asymp_c \delta^{-\frac{1}{4}}$ uniformly on
 $c L_T^{-1} \le \delta \le \frac{1}{2}$; at the zero-spacing boundary
@@ -286,17 +246,16 @@ $I_{-\frac{1}{2}}(\delta, T) \asymp_c \delta^{-\frac{1}{4}}$ down to
 $\delta \ge c L_T^{-1}$ under RH (via a halving-schedule stopping tree weighted
 by truncated short-prime exponential Taylor polynomials, alongside Dirichlet
 $L$-function extensions and Mertens/Liouville bounds). Our proof
-of~\eqref{eq:thm2-cont} via rational Dirichlet polynomial mean value theorems
-is completely independent; moreover, Theorem~\ref{thm:rational-mvt}
-(unconditional Rational Montgomery--Vaughan and RH Rational Landau--Gonek mean
-value theorems), the discrete multiplicity-weighted horizontal zero
-moments~\eqref{eq:thm2-disc}--\eqref{eq:thm2-jhor} without simplicity or
-zero-spacing hypotheses, and the closed $\kappa = \frac{1}{2}$ Gaussian
-large-deviation endpoint Corollary~\ref{cor:endpoint} (for both continuous and
-discrete zero averages) do not appear in~\cite{LuoZhangSong2026}.
+of~\eqref{eq:thm2-cont} via rational-frequency localization is completely
+independent; moreover, the discrete multiplicity-weighted horizontal zero
+moment~\eqref{eq:thm2-disc} without simplicity or zero-spacing hypotheses, the
+closed $\kappa = \frac{1}{2}$ Gaussian large-deviation endpoint
+Corollary~\ref{cor:endpoint} (for both continuous and discrete zero averages),
+and the RH Rational Landau--Gonek mean value theorem
+Proposition~\ref{prop:rational-lg} do not appear in~\cite{LuoZhangSong2026}.
 \end{remark}
 
-Our third headline result closes the critical endpoint $\kappa = \frac{1}{2}$
+Our first corollary closes the critical endpoint $\kappa = \frac{1}{2}$
 of~\cite[Theorem~1.7]{BuiFloreaHeycock2026} for both continuous and discrete
 zero averages, with a height threshold $T_2(c)$ strictly independent of
 $\kappa_0 \in (0, \frac{1}{2})$.
@@ -317,39 +276,37 @@ $\PP_* = \PP_0$ (multiplicity-weighted discrete zero measure on $(T, 2T]$).
 
 Combining Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} via a
 three-region decomposition immediately yields the full subcritical range
-$0 < k < \frac{1}{2}$ for both continuous and multiplicity-weighted discrete
-horizontal moments, with a height threshold $T_3(c)$ strictly independent of $k$.
+$0 < k < \frac{1}{2}$ for multiplicity-weighted discrete horizontal moments,
+with a height threshold $T_3(c)$ strictly independent of $k$.
 
-\begin{corollary}[Subcritical $0 < k < \frac{1}{2}$ Continuous and Discrete Horizontal Moments]\label{cor:subcritical}
+\begin{corollary}[Subcritical $0 < k < \frac{1}{2}$ Discrete Horizontal Moments]\label{cor:subcritical}
 Assume RH. For every fixed $c > 0$, there exists $T_3 = T_3(c) \ge 100$
 (independent of $k$) such that for every $k \in (0, \frac{1}{2})$, there exists
 $C_3 = C_3(c, k) > 0$ such that uniformly for all $T \ge T_3$ and all $\delta$
 satisfying $c L_T^{-1} \le \delta \le \frac{1}{2}$,
-\begin{align}
-  I_{-k}(\delta, T)
-  &\le C_3\,\delta^{-k^2}, \label{eq:cor4-cont} \\
+\begin{equation}\label{eq:cor4-disc}
   \mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta)
-  &\le C_3\,T L_T\,\delta^{-k^2}, \label{eq:cor4-disc} \\
-  J_{-k}^{\mathrm{hor}}(T; \delta)
-  &\le C_3\,T L_T\,\delta^{2k - k^2}. \label{eq:cor4-jhor}
-\end{align}
-In particular, at the zero-spacing boundary $\delta = c L_T^{-1}$,
-\eqref{eq:cor4-jhor} gives
+  \le C_3\,T L_T\,\delta^{-k^2}.
+\end{equation}
+Multiplying~\eqref{eq:cor4-disc} by $\delta^{2k}$ yields
+$J_{-k}^{\mathrm{hor}}(T; \delta) \le C_3 T L_T \delta^{2k - k^2}$; in
+particular, at the zero-spacing boundary $\delta = c L_T^{-1}$, one obtains
 $J_{-k}^{\mathrm{hor}}(T; c L_T^{-1}) \ll_{c,k} T L_T^{(k - 1)^2}$
-(matching the Gonek--Hejhal exponent $(k - 1)^2 = 1 - (2k - k^2)$ without any
-simplicity or zero-spacing hypotheses).
+(matching the Gonek--Hejhal exponent $(k - 1)^2$ without any simplicity or
+zero-spacing hypotheses).
 \end{corollary}
 
-\begin{remark}[Prior art and completion of the discrete horizontal suite]
-The continuous subcritical upper bound~\eqref{eq:cor4-cont} is due to Bui,
-Florea, and Heycock~\cite[Theorem~1.1]{BuiFloreaHeycock2026}; we record it in
-Corollary~\ref{cor:subcritical} because the same three-region deduction from
-Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} recovers it
-directly with $T_3(c)$ independent of $k$. By contrast, the multiplicity-weighted
-discrete horizontal estimates~\eqref{eq:cor4-disc}--\eqref{eq:cor4-jhor} (holding
+\begin{remark}[Prior art, continuous recovery, and completion of the discrete horizontal suite]
+The identical three-region deduction applied to the continuous average $\E$
+directly recovers Bui, Florea, and Heycock's continuous subcritical upper bound
+$I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$
+(\cite[Theorem~1.1]{BuiFloreaHeycock2026}) with the same $k$-independent
+threshold $T_3(c)$ (formalized for completeness in
+\path{lean/MicroWindow/Main/SubcriticalMoments.lean}). By contrast, the
+multiplicity-weighted discrete horizontal bound~\eqref{eq:cor4-disc} (holding
 uniformly for all $0 < k < \frac{1}{2}$ and $c L_T^{-1} \le \delta \le \frac{1}{2}$
 under RH alone, with zero simplicity or spacing hypotheses and $T_3(c)$
-independent of $k$) are new. Together with Theorem~\ref{thm:micro-window}
+independent of $k$) is new. Together with Theorem~\ref{thm:micro-window}
 ($k = \frac{1}{2}$) and our companion work~\cite{Sun2026MultiscaleBulk}
 (covering $k > \frac{1}{2}$), Corollary~\ref{cor:subcritical} completes the
 global RH-only discrete horizontal negative-moment suite across all $k > 0$.
@@ -379,7 +336,7 @@ Observable & Shift / Level Regime & Previous RH Bound & Present Work (RH only) \
 $I_{-\frac{1}{2}}(\delta, T)$ & $\delta \ge C L_2^{8+\varepsilon} L_T^{-1}$ & $\ll \delta^{-\frac{1}{4}}$ \cite{BuiFlorea2024} & $\ll_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
 $I_{-\frac{1}{2}}(\delta, T)$ & $c L_T^{-1} \le \delta \ll L_2^{8+\varepsilon} L_T^{-1}$ & $\exp\bigl(C L_2 (L_3/L_4)^2\bigr)$ \cite{BuiFloreaHeycock2026} & $\asymp_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}, sharp) \\
 $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$ & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_c T L_T \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
-$I_{-k}(\delta, T)$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll_k \delta^{-k^2}$ \cite{BuiFloreaHeycock2026} & $\ll_{c,k} \delta^{-k^2}$ (Cor.~\ref{cor:subcritical}, $T_3(c)$ indep.\ of $k$) \\
+$I_{-k}(\delta, T)$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll_k \delta^{-k^2}$ \cite{BuiFloreaHeycock2026} & Recovered ($T_3(c)$ indep.\ of $k$, Rem.) \\
 $\mathcal{M}_{-k}^{\mathrm{hor}},\, J_{-k}^{\mathrm{hor}}$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_{c,k} T L_T \delta^{-k^2}$, $T L_T \delta^{2k-k^2}$ (Cor.~\ref{cor:subcritical}) \\
 $\PP(W_\delta > V)$ & $V = \kappa L_\delta$, $\kappa \in [\kappa_0, \frac{1}{2})$ & $\ll L_\delta^{-\frac{1}{2}} e^{-V^2/L_\delta}$ \cite{BuiFloreaHeycock2026} & $\ll_{c,\kappa_0} L_\delta^{-\frac{1}{2}} e^{-V^2/L_\delta}$ (Cor.~\ref{cor:endpoint}) \\
 $\PP_*(W_\delta > V)$ & $V = \frac{1}{2} L_\delta$, $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll \delta^{\frac{1}{4}-\varepsilon_1}$ ($\PP$ only) \cite{BuiFloreaHeycock2026} & $\ll_{c,\kappa_0} L_\delta^{-\frac{1}{2}} \delta^{\frac{1}{4}}$ ($\PP,\PP_0$; Cor.~\ref{cor:endpoint}) \\
@@ -411,9 +368,12 @@ to $\Lambda \ge c$ requires resolving three coupled analytic obstacles:
   by polynomial bumps $D_i(Y_i - u_i)$ pairs positive and negative prime
   frequencies, turning every localized product $Q \prod_{i=1}^\ell D_i(Y_i - u_i)$
   into a \emph{rational} Dirichlet polynomial supported on reduced fractions
-  $m/n$ ($m \le X_1$, $n \le X_2$). Theorem~\ref{thm:rational-mvt} handles both
-  continuous and RH discrete zero averages with exact errors $26 X_1 X_2 / T$
-  and $O(X_1 X_2^{3/2} L_{XT}^{5/2})$.
+  $m/n$ ($m \le X_1$, $n \le X_2$). Montgomery--Vaughan's classical Hilbert
+  inequality~\cite{MontgomeryVaughan1974} immediately controls continuous
+  averages via the elementary frequency gap $\lvert\log(r_1/r_2)\rvert \ge (X_1 X_2)^{-1}$,
+  whereas the RH discrete zero average requires extending the Landau--Gonek
+  mean value theorem to reduced rational frequencies with an asymmetric error
+  $O(X_1 X_2^{3/2} L_{XT}^{5/2})$ (Proposition~\ref{prop:rational-lg}).
   \item \textbf{Localized moment tilting and lower-barrier decay (Section~\ref{sec:seams-ab}).}
   As $\Lambda = \delta L_T \to O(1)$, Bui--Florea--Heycock's single-scale
   localization breaks down because the first-block bump error and the
@@ -445,7 +405,7 @@ definitions; the complete formalization, proof-free specification files, and
 independent 65- and 95-digit FLINT/Arb verification scripts are archived at
 \url{https://github.com/syz51/rh-critical-khalf-micro-window-mvt}.
 
-\section{Proof of Theorem~\ref{thm:rational-mvt}: Rational Mean Value Theorems}\label{sec:rat-mvt}
+\section{Rational-Frequency Mean Value Engine}\label{sec:rat-mvt}
 
 \emph{Proof strategy roadmap.}
 Why do rational-frequency Dirichlet polynomials appear at all, rather than the
@@ -455,80 +415,75 @@ $Y_i(t) = \Re P_i(t) = \frac{1}{2}\sum_p (c_p p^{-it} + \overline{c_p} p^{+it})$
 via a polynomial bump $D_i(Y_i - u_i)$. Expanding powers of $Y_i$ multiplies
 $p^{-it}$ by $q^{+it}$, producing reduced fractions $(m/n)^{-it}$ whose
 numerators and denominators cannot be cleared by multiplying by a single common
-factor without destroying the Dirichlet length budget $X_1 X_2 \ll T$.
-Theorem~\ref{thm:rational-mvt} addresses these rational frequencies directly in
-three steps: (1)~Lemma~\ref{lem:rat-gap} proves the sharp frequency separation
-$\lvert\log r_1 - \log r_2\rvert \ge (X_1 X_2)^{-1}$, which feeds directly into
-Hilbert's inequality for the continuous mean value; (2)~unique factorization in
-$\Q_{>0}$ gives the exact Steinhaus isometry; and (3)~for the discrete zero
-average under RH, differencing the Landau--Gonek explicit formula on ratios
-$y = r_2 / r_1$ decomposes the off-diagonal into four pieces
-$\Sigma_1 + \Sigma_2 + \Sigma_3 + \Sigma_4$, where the delicate near-prime-power
-term $\Sigma_3$ is balanced asymmetrically via weighted AM--GM to produce the
-exponent $X_1 X_2^{3/2} L_{XT}^{5/2}$ (whose asymmetric $X_2^{3/2}$ factor
-matches the tiny denominator length $X_2 = T^{\delta_\ell/2}$ of our bumps in
-Section~\ref{sec:seams-ab}).
+factor without blowing up the Dirichlet length budget by
+$\mathrm{lcm}(1, \dots, X_2) = e^{(1+o(1))X_2}$.
 
-\begin{lemma}[Rational Frequency Separation]\label{lem:rat-gap}
-Let $X_1, X_2 \ge 1$ be integers, and let $m_1, m_2 \in \{1, \dots, X_1\}$ and
-$n_1, n_2 \in \{1, \dots, X_2\}$ satisfy $m_1 n_2 \neq m_2 n_1$. Then
-\begin{equation}\label{eq:rat-gap}
-  \left\lvert \log\frac{m_1}{n_1} - \log\frac{m_2}{n_2} \right\rvert
-  \ge \frac{1}{X_1 X_2}.
-\end{equation}
-\end{lemma}
+For integers $X_1, X_2 \ge 1$, write
+\[
+  \mathcal{R}(X_1, X_2)
+  := \left\{ \frac{m}{n} \in \Q_{>0} : 1 \le m \le X_1,\ 1 \le n \le X_2,\ \gcd(m, n) = 1 \right\},
+\]
+and for arbitrary complex coefficients $\{c_r\}_{r \in \mathcal{R}(X_1, X_2)}$, set
+\[
+  H(t) := \sum_{r \in \mathcal{R}(X_1, X_2)} c_r r^{-it},
+  \qquad
+  \mathcal{E}_2 := \sum_{r \in \mathcal{R}(X_1, X_2)} \lvert c_r\rvert^2,
+  \qquad
+  L_{XT} := \log(2 X_1 X_2 T).
+\]
 
-\begin{proof}
-Set $A := \max(m_1 n_2, m_2 n_1)$ and $B' := \min(m_1 n_2, m_2 n_1)$. Since
-$m_1 n_2 \neq m_2 n_1$ are positive integers, we have
-$1 \le B' \le A - 1$ and $A \le X_1 X_2$. Using the elementary inequality
-$\log x \le x - 1$ at $x = B'/A \in (0, 1)$, we obtain
+\emph{Continuous mean value (specialization of Montgomery--Vaughan~\cite{MontgomeryVaughan1974}).}
+For any two distinct rationals $m_1/n_1 \neq m_2/n_2$ in $\mathcal{R}(X_1, X_2)$,
+setting $A := \max(m_1 n_2, m_2 n_1) \le X_1 X_2$ and
+$B' := \min(m_1 n_2, m_2 n_1) \le A - 1$, the elementary bound
+$\log(B'/A) \le B'/A - 1$ yields the frequency separation
 \[
   \left\lvert \log\frac{m_1}{n_1} - \log\frac{m_2}{n_2} \right\rvert
-  = \log\frac{A}{B'}
   = -\log\frac{B'}{A}
   \ge 1 - \frac{B'}{A}
-  = \frac{A - B'}{A}
   \ge \frac{1}{A}
-  \ge \frac{1}{X_1 X_2}. \qedhere
+  \ge \frac{1}{X_1 X_2}.
 \]
-\end{proof}
+Because Montgomery and Vaughan's classical Hilbert inequality~\cite{MontgomeryVaughan1974}
+applies directly to arbitrary $\Delta_{\min}$-spaced real frequencies $\lambda_r = \log r$,
+plugging $\Delta_{\min} = (X_1 X_2)^{-1}$ into their bound at both endpoints of
+$[T, 2T]$ immediately gives, for every $T > 0$,
+\begin{equation}\label{eq:rat-mv}
+  \left\lvert \frac{1}{T}\int_T^{2T} \lvert H(t)\rvert^2 \dd t - \mathcal{E}_2 \right\rvert
+  \le 2 K_{\mathrm{H}}\,\frac{X_1 X_2}{T}\,\mathcal{E}_2,
+\end{equation}
+where Montgomery--Vaughan's sharp constant is $K_{\mathrm{H}} = \pi$ (giving $2\pi$);
+in our self-contained Lean~4 formalization we use an elementary Fej\'{e}r-kernel
+proof yielding the explicit constant $2 K_{\mathrm{H}} = 26$, which suffices for
+every application below.
 
-\begin{proof}[Proof of Theorem~\ref{thm:rational-mvt}]
-\textbf{Part (1).} Writing $\lambda_r := \log r$ for $r \in \mathcal{R}(X_1, X_2)$,
-distinct $r_1, r_2 \in \mathcal{R}(X_1, X_2)$ satisfy
-$\lvert\lambda_{r_1} - \lambda_{r_2}\rvert \ge (X_1 X_2)^{-1}$ by
-Lemma~\ref{lem:rat-gap}. Expanding $\lvert H(t)\rvert^2$ and integrating over
-$[T, 2T]$ yields
-\[
-  \int_T^{2T} \lvert H(t)\rvert^2 \dd t
-  = T \mathcal{E}_2 + \sum_{\substack{r_1, r_2 \in \mathcal{R}(X_1, X_2) \\ r_1 \neq r_2}}
-    c_{r_1}\overline{c_{r_2}}\,\frac{(r_2/r_1)^{2iT} - (r_2/r_1)^{iT}}{i(\lambda_{r_2} - \lambda_{r_1})}.
-\]
-By Montgomery and Vaughan's Hilbert inequality~\cite{MontgomeryVaughan1974},
-any well-spaced real frequencies with minimum gap $\Delta_{\min} > 0$ satisfy
-$\lvert\sum_{r_1 \neq r_2} a_{r_1}\overline{b_{r_2}} / (\lambda_{r_2} - \lambda_{r_1})\rvert
-\le K_{\mathrm{H}}\,\Delta_{\min}^{-1} (\sum \lvert a_r\rvert^2)^{1/2} (\sum \lvert b_r\rvert^2)^{1/2}$;
-the sharp constant is $K_{\mathrm{H}} = \pi$ (giving $2\pi$), while the
-elementary Fej\'{e}r-kernel proof formalized directly in our Lean~4 library
-yields $K_{\mathrm{H}} = 13$. Applying this bound at both endpoints $t = 2T$ and
-$t = T$ with $\Delta_{\min} \ge (X_1 X_2)^{-1}$ gives
-\[
-  \left\lvert \int_T^{2T} \lvert H(t)\rvert^2 \dd t - T \mathcal{E}_2 \right\rvert
-  \le 2 \cdot 13 \cdot X_1 X_2\,\mathcal{E}_2
-  = 26\,X_1 X_2\,\mathcal{E}_2.
-\]
-Dividing by $T > 0$ gives~\eqref{eq:rat-mv}.
+For the discrete zero average under RH, by contrast, differencing the
+Landau--Gonek explicit formula on ratios $y = r_2 / r_1$ produces four-variable
+rational denominators in the near-prime-power term $\Sigma_3$; balancing this
+term asymmetrically via weighted AM--GM extends Gonek~\cite{Gonek1993} and
+Bui--Florea--Milinovich~\cite[Theorem~3.1]{BuiFloreaMilinovich2024} to reduced
+rational Dirichlet polynomials with an error $O(X_1 X_2^{3/2} L_{XT}^{5/2})$
+tailored to the tiny denominator length $X_2 = T^{\delta_\ell/2}$ of our bumps
+in Section~\ref{sec:seams-ab}.
 
-\textbf{Part (2).} By unique prime factorization in $\Q_{>0}$, two reduced
-fractions $r_1 = m_1/n_1$ and $r_2 = m_2/n_2$ satisfy
-$v_p(m_1) - v_p(n_1) = v_p(m_2) - v_p(n_2)$ for every prime $p \le \max(X_1, X_2)$
-if and only if $r_1 = r_2$. Because the Steinhaus phases $\{X(p)\}$ are
-independent and satisfy $\E_r[X(p)^k] = \mathbf{1}_{k=0}$ for every
-$k \in \mathbb{Z}$, we have $\E_r[X(r_1)\overline{X(r_2)}] = \mathbf{1}_{r_1 = r_2}$,
-and expanding $\E_r[\lvert\widehat{H}\rvert^2]$ gives~\eqref{eq:rat-steinhaus}.
+\begin{proposition}[RH Rational Landau--Gonek MVT; extending~\cite{Gonek1993} and~\cite{BuiFloreaMilinovich2024}, Theorem~3.1]\label{prop:rational-lg}
+Assume RH. There exists an absolute constant $C > 0$ such that for all integers
+$X_1, X_2 \ge 1$, all $T \ge 10$, and all complex coefficients
+$\{c_r\}_{r \in \mathcal{R}(X_1, X_2)}$,
+\begin{multline}\label{eq:rat-lg}
+  \left\lvert
+    \sum_{T < \gamma \le 2T} m(\rho)\,\lvert H(\gamma)\rvert^2
+    - \left(
+        N(T, 2T)\,\mathcal{E}_2
+        - \frac{T}{\pi}\Re\!\left(\sum_{\substack{r_1, r_2 \in \mathcal{R}(X_1, X_2) \\ r_2 = p^k r_1}} c_{r_1}\overline{c_{r_2}}\,\frac{\log p}{p^{k/2}}\right)
+      \right)
+  \right\rvert \\
+  \le C\,X_1 X_2^{\frac{3}{2}} L_{XT}^{\frac{5}{2}}\,\mathcal{E}_2.
+\end{multline}
+\end{proposition}
 
-\textbf{Part (3).} Assume RH and let $T \ge 10$. Expanding
+\begin{proof}
+Assume RH and let $T \ge 10$. Expanding
 $\lvert H(\gamma)\rvert^2$ yields
 \begin{equation}\label{eq:lg-expand}
   \sum_{T < \gamma \le 2T} m(\rho)\,\lvert H(\gamma)\rvert^2
@@ -671,34 +626,12 @@ $\Sigma_1, \Sigma_2, \Sigma_3, \Sigma_4$ proves~\eqref{eq:rat-lg}.
 Differencing the Riemann--von Mangoldt zero-counting formula
 $N(T) = \frac{T}{2\pi}\bigl(\log\frac{T}{2\pi} - 1\bigr) + O(\log T)$ between
 $2T$ and $T$ gives
-\[
-  N(T, 2T) = N(2T) - N(T)
-  = \frac{T}{2\pi}\left(\log\frac{T}{2\pi} + 2\log 2 - 1\right) + O(\log T)
-  = \frac{T}{2\pi}\log\frac{2T}{\pi e} + O(\log T),
-\]
-which immediately yields two operational corollaries used in
-Sections~\ref{sec:seams-ab}--\ref{sec:assembly}.
-
-\begin{corollary}[Riemann--von Mangoldt Form]\label{cor:rat-lg-rvm}
-Under RH, there exist absolute constants $C > 0$ and $T_{\min} \ge 10$ such
-that for all $X_1, X_2 \ge 1$, $T \ge T_{\min}$, and $\{c_r\}$,
-\eqref{eq:rat-lg} holds with $N(T, 2T)$ replaced by
-$\frac{T}{2\pi}\bigl(\log\frac{T}{2\pi} + 2\log 2 - 1\bigr) = \frac{T}{2\pi}\log\frac{2T}{\pi e}$.
-\end{corollary}
-
-\begin{proof}
-By the Riemann--von Mangoldt formula,
-$\bigl\lvert N(T, 2T) - \frac{T}{2\pi}\bigl(\log\frac{T}{2\pi} + 2\log 2 - 1\bigr)\bigr\rvert \ll \log T$,
-and $(\log T)\,\mathcal{E}_2 \ll X_1 X_2^{3/2} L_{XT}^{5/2}\,\mathcal{E}_2$
-for all $X_1, X_2 \ge 1$ and $T \ge 10$, which is absorbed into the error term
-of~\eqref{eq:rat-lg}.
-\end{proof}
-
-\begin{corollary}[{Normalized Discrete Zero Average $\E_0\bigl[\lvert H\rvert^2\bigr]$}]\label{cor:rat-lg-E0}
-There exist absolute constants $C > 0$ and $T_{\min} \ge 10$ such that
-$N(T, 2T) \ge \frac{T}{8\pi}\log T > 0$ for all $T \ge T_{\min}$, and under RH,
-for all $X_1, X_2 \ge 1$, $T \ge T_{\min}$, and $\{c_r\}$,
-\[
+$N(T, 2T) = \frac{T}{2\pi}\log\frac{2T}{\pi e} + O(\log T)$, so for all
+sufficiently large $T \ge T_{\min} \ge 10$ we have
+$N(T, 2T) \ge \frac{T}{8\pi}\log T > 0$. Dividing~\eqref{eq:rat-lg} by
+$N(T, 2T)$ immediately gives the normalized discrete zero average used in
+Sections~\ref{sec:seams-ab}--\ref{sec:assembly}:
+\begin{equation}\label{eq:rat-lg-E0}
   \left\lvert
     \E_0\bigl[\lvert H\rvert^2\bigr]
     - \left(
@@ -706,17 +639,8 @@ for all $X_1, X_2 \ge 1$, $T \ge T_{\min}$, and $\{c_r\}$,
         - \frac{T}{\pi N(T, 2T)}\Re\!\left(\sum_{r_2 = p^k r_1} c_{r_1}\overline{c_{r_2}}\,\frac{\log p}{p^{k/2}}\right)
       \right)
   \right\rvert
-  \le C\,\frac{X_1 X_2^{\frac{3}{2}} L_{XT}^{\frac{5}{2}}}{T L_T}\,\mathcal{E}_2.
-\]
-\end{corollary}
-
-\begin{proof}
-Since $2\log 2 - 1 > 0$, for $T$ large enough that
-$\log\frac{T}{2\pi} \ge \frac{1}{2}\log T$ and the Riemann--von Mangoldt
-remainder is at most $\frac{T}{8\pi}\log T$, one has
-$N(T, 2T) \ge \frac{T}{8\pi}\log T$. Dividing~\eqref{eq:rat-lg} by $N(T, 2T)$
-gives the result.
-\end{proof}
+  \le C'\,\frac{X_1 X_2^{\frac{3}{2}} L_{XT}^{\frac{5}{2}}}{T L_T}\,\mathcal{E}_2.
+\end{equation}
 
 \section{Multi-Scale Localization, Moment Tilting, and Lower-Barrier Decay}\label{sec:seams-ab}
 
@@ -732,8 +656,7 @@ drops below its lower barrier $L_\ell = V - c_\ell$, recording its value in a
 unit bin $S_\ell^{(j)} \in [u - 1, u]$ (event $G_\ell^{(j)}(u)$).
 We first prove a unified localized mean-value theorem on $G_\ell^{(j)}(u)$ for
 both $\E$ and $\E_0$ (Proposition~\ref{prop:localized-mvt}), driven by a
-midpoint Bernstein derivative bound (Lemma~\ref{lem:bernstein}) and an exact
-$-\frac{3}{4}\delta_\ell$ length slack (Lemma~\ref{lem:lg-slack}). We then
+midpoint Bernstein derivative bound for the polynomial bumps (Lemma~\ref{lem:bernstein}). We then
 resolve the two coupled failures of the single-scale method when
 $\Lambda \to O(1)$: Proposition~\ref{prop:seam-a} handles the coefficient shift
 $F = S_\ell^{(x)} - S_\ell^{(j)}$ via a two-parameter exponential tilt, and
@@ -861,17 +784,17 @@ Here the exponent $-65$ arises from $d_i \beta_i \ll (1 + z_i^2) c_i^9 \cdot c_i
 (and $z_i^2 \ll c_i^4$, giving $c_i^{-65}$), matching our Lean~4 definitions verbatim.
 
 \subsection{Bernstein Derivative Bound and Localized Mean Value}
-To control the $k = 1$ prime shift when applying Theorem~\ref{thm:rational-mvt}(3)
+To control the $k = 1$ prime shift when applying~\eqref{eq:rat-lg-E0}
 to a product of polynomial bumps $P_m(Y_m - u_m)$, we need a uniform bound on
 $\lvert P_m'(z)\rvert$ across three regimes: the active strip, the exterior
 inside $[-R_m, R_m]$, and the tail $\lvert z\rvert > R_m$. Termwise
 differentiation of the Taylor series of $P_m$ naively loses an exponential
 factor $e^{4\pi\Delta_m^8 R_m}$ even inside $[-R_m, R_m]$. Doubling the
 approximation interval from $[-R_m, R_m]$ to $[-2R_m, 2R_m]$ lets us apply
-Riesz's midpoint Bernstein inequality locally inside $[-2R_m, 2R_m]$ and retain
-the full $e^{-\Delta_m^2}$ exterior decay.
+Riesz's classical midpoint Bernstein inequality locally inside $[-2R_m, 2R_m]$
+and retain the full $e^{-\Delta_m^2}$ exterior decay.
 
-\begin{lemma}[Bernstein Localized Derivative Bound]\label{lem:bernstein}
+\begin{lemma}[Midpoint Bernstein Derivative Bound for $P_{\Delta, R}$]\label{lem:bernstein}
 For all $\Delta \ge 10$, $R \ge 1$, and $z \in \R$, letting
 $D := D_{\Delta, R}$, $P := D^2$, and $d := \deg D$, we have
 \begin{multline}\label{eq:bernstein}
@@ -908,29 +831,9 @@ Why choose the coefficient $2$ in $a_\ell := 1 - 2\delta_\ell - 5 L_2 / L_T$?
 A localized product $Q \prod_{i=1}^\ell D_i(Y_i - u_i)$ has numerator length
 $X_1 \le T^{a_\ell + \frac{1}{2}\delta_\ell}$ and denominator length
 $X_2 \le T^{\frac{1}{2}\delta_\ell}$, so controlling the $X_1 X_2^{3/2}$ error
-of Theorem~\ref{thm:rational-mvt}(3) requires
-$a_\ell + \frac{5}{4}\delta_\ell < 1 - 5 L_2/L_T$, which leaves an exact
-$-\frac{3}{4}\delta_\ell$ margin once the coefficient is $2$.
-
-\begin{lemma}[Rational Landau--Gonek $-\frac{3}{4}$ Length Slack]\label{lem:lg-slack}
-For every $\delta_\ell > 0$, $L_2, L_T \in \R$, and $T > 1$, setting
-$a_\ell := 1 - 2\delta_\ell - 5 L_2 / L_T$, we have
-\[
-  \bigl(a_\ell + \tfrac{1}{2}\delta_\ell\bigr) + \tfrac{1}{2}\delta_\ell
-  = 1 - \delta_\ell - \frac{5 L_2}{L_T},
-  \qquad
-  \bigl(a_\ell + \tfrac{1}{2}\delta_\ell\bigr) + \frac{3}{2}\bigl(\tfrac{1}{2}\delta_\ell\bigr)
-  = 1 - \frac{3}{4}\delta_\ell - \frac{5 L_2}{L_T},
-\]
-and consequently
-$T^{a_\ell + \frac{1}{2}\delta_\ell}\cdot (T^{\frac{1}{2}\delta_\ell})^{\frac{3}{2}}
-= T^{1 - \frac{3}{4}\delta_\ell - 5 L_2/L_T} < T^{1 - 5 L_2/L_T}$.
-\end{lemma}
-
-\begin{proof}
-Direct arithmetic in the exponents and strict monotonicity of $x \mapsto T^x$
-for $T > 1$.
-\end{proof}
+of Proposition~\ref{prop:rational-lg} requires
+$(a_\ell + \frac{1}{2}\delta_\ell) + \frac{3}{2}(\frac{1}{2}\delta_\ell) = 1 - \frac{3}{4}\delta_\ell - 5 L_2/L_T < 1 - 5 L_2/L_T$,
+which leaves an exact $-\frac{3}{4}\delta_\ell$ margin once the coefficient is $2$.
 
 \begin{proposition}[Multi-Scale Localized Mean Value at $a_\ell$]\label{prop:localized-mvt}
 Let $c > 0$, $B \ge 1$, $C_0 \ge 1$. There exist $C > 0$, $\theta_0 \in (0, \frac{1}{100}]$,
@@ -973,14 +876,19 @@ Because $Y_i$ is supported on primes $p \le T_i$ and prime squares $p^2 \le T_i^
 expanding each $D_i(Y_i - u_i)$ writes $H_{\mathbf{u}}$ as a rational Dirichlet
 polynomial in $\mathcal{R}(X_1, X_2)$ with
 $X_1 \le T^{a_\ell + \frac{1}{2}\delta_\ell}$ and
-$X_2 \le T^{\frac{1}{2}\delta_\ell}$. By Lemma~\ref{lem:lg-slack}, both
-$X_1 X_2$ and $X_1 X_2^{3/2}$ are at most $T L_T^{-5}$.
+$X_2 \le T^{\frac{1}{2}\delta_\ell}$. By our choice of
+$a_\ell = 1 - 2\delta_\ell - 5 L_2/L_T$, we have
+$X_1 X_2 \le T^{1 - \delta_\ell - 5 L_2/L_T}$ and
+$X_1 X_2^{3/2} \le T^{1 - \frac{3}{4}\delta_\ell - 5 L_2/L_T} < T L_T^{-5}$.
 
-For the continuous average $\E$, Theorem~\ref{thm:rational-mvt}(1)--(2) yield
-$\E[\lvert H_{\mathbf{u}}\rvert^2] = (1 + O(L_T^{-5}))\,\E_r[\lvert\widehat{H}_{\mathbf{u}}\rvert^2]$.
-For the discrete zero average $\E_0$ under RH, Corollary~\ref{cor:rat-lg-E0}
-introduces an error $O(L_T^{-7/2})\,\E_r[\lvert\widehat{H}_{\mathbf{u}}\rvert^2]$
-together with the prime-power shift
+For the continuous average $\E$, \eqref{eq:rat-mv} and Steinhaus orthogonality give
+\[
+  \E\bigl[\lvert H_{\mathbf{u}}\rvert^2\bigr]
+  = \bigl(1 + O(L_T^{-5})\bigr)\,\E_r\bigl[\lvert\widehat{H}_{\mathbf{u}}\rvert^2\bigr].
+\]
+For the discrete zero average $\E_0$ under RH, \eqref{eq:rat-lg-E0} adds an error
+$O(L_T^{-7/2})\,\E_r[\lvert\widehat{H}_{\mathbf{u}}\rvert^2]$ together with
+the prime-power shift
 \[
   -\frac{T}{\pi N(T, 2T)}
   \sum_{p^k \le X_1 X_2} \frac{\log p}{p^{k/2}}\,
@@ -1043,34 +951,6 @@ establishing~\eqref{eq:prop32}.
 \end{proof}
 
 \subsection{Localized Moment Tilting for the Coefficient Shift}
-We first record four elementary inequalities used to convert high even moments
-into two-sided exponential tilts and split prime-shift differences cleanly.
-
-\begin{lemma}[Moment-to-Exponential, Symmetrized Split, and AM--GM Completion]\label{lem:moment-exp}
-For all $t, h \ge 0$, $\mu > 0$, $q \ge 1$, $A_\pm, B_\pm \in \R$, and
-$w_0 \in \R$, $\alpha, z_\ell > 0$:
-\begin{align}
-  t^{2q}
-  &\le \left(\frac{2q}{e\mu}\right)^{2q} e^{\mu t}, \label{eq:mom-exp-1} \\
-  4 q h t^{2q-1}
-  &\le 2 e \mu h \left(\frac{2q}{e\mu}\right)^{2q} e^{\mu t}, \label{eq:mom-exp-2} \\
-  A_+ B_+ - A_- B_-
-  &= (A_+ - A_-)\frac{B_+ + B_-}{2} + \frac{A_+ + A_-}{2}(B_+ - B_-), \label{eq:sym-split} \\
-  -\mu_0 w_0 + \alpha z_\ell^2(\mu_0 + \mu_0^2)
-  &\le -\frac{w_0^2}{8 \alpha z_\ell^2} + \frac{\alpha}{2} z_\ell^2
-  \qquad \left(\mu_0 := \frac{w_0}{2 \alpha z_\ell^2}\right). \label{eq:amgm-quad}
-\end{align}
-\end{lemma}
-
-\begin{proof}
-For any integer $k \ge 1$ and $t \ge 0$, $\mu t / k \le e^{\mu t / k - 1}$;
-raising to the $k$-th power gives $t^k \le (k / (e\mu))^k e^{\mu t}$. Taking
-$k = 2q$ gives~\eqref{eq:mom-exp-1}, and taking $k = 2q - 1$ with
-$(2q-1)/(e\mu) \le 2q/(e\mu)$ gives~\eqref{eq:mom-exp-2}. Identity~\eqref{eq:sym-split}
-is pure algebra, and~\eqref{eq:amgm-quad} follows from
-$-\mu_0 w_0 + \alpha z_\ell^2(\mu_0 + \mu_0^2) = -\frac{w_0^2}{8 \alpha z_\ell^2} + \frac{\alpha}{2} z_\ell^2 - \frac{(w_0 - 2 \alpha z_\ell^2)^2}{8 \alpha z_\ell^2}$.
-\end{proof}
-
 \emph{Design rationale for the two-parameter exponential tilt.}
 The difference $F(t) := S_\ell^{(x)}(t) - S_\ell^{(j)}(t)$ lives on the
 \emph{same} primes $p \le T_\ell$ as the localizing event $G_\ell^{(j)}(u)$, so
@@ -1080,9 +960,10 @@ the critical $k = \frac{1}{2}$ integral. Instead, we insert $F^{2q}$ directly
 inside the localized rational Dirichlet polynomial $H_{\mathbf{u}}$ (since
 $p \le T_\ell$ keeps the length increment $T_\ell^{2q} \ll T^{0.01}$) and convert
 $F^{2q}$ into the two-sided exponential tilt $e^{\pm \mu \widehat{F}}$ via
-Lemma~\ref{lem:moment-exp}, optimizing $\mu := w_0 / (2 C_1^* z_\ell^2)$ and
-$q := \lfloor \mu w_0 / 2 \rfloor$ so that the joint cumulant retains the full
-$-u^2 / (2\sigma_{\ell,j}^2)$ while gaining an extra $-10 W$ decay.
+$t^{2q} \le (2q / (e\mu))^{2q} e^{\mu t}$, optimizing
+$\mu := w_0 / (2 C_1^* z_\ell^2)$ and $q := \lfloor \mu w_0 / 2 \rfloor$ so
+that the joint cumulant retains the full $-u^2 / (2\sigma_{\ell,j}^2)$ while
+gaining an extra $-10 W$ decay.
 
 \begin{proposition}[Localized Moment-Tilt Bound]\label{prop:seam-a}
 Let $c > 0$, $B \ge 1$, $C_0 \ge 1$. There exist $C > 0$, $\theta_0 \in (0, \frac{1}{100}]$,
@@ -1152,16 +1033,18 @@ and the phase-averaging grid cover of Proposition~\ref{prop:localized-mvt},
 \]
 where the rational Dirichlet polynomial $H_{\mathbf{u}}$ satisfies
 $X_1 X_2^{3/2} \le T^{0.02} \ll T L_T^{-5}$. Transferring to the Steinhaus
-model via Theorem~\ref{thm:rational-mvt}(1) (for $\PP$) or
-Corollary~\ref{cor:rat-lg-E0} (for $\PP_0$ under RH), the $k = 1$ prime shifts
-for $p \in (T_{m-1}, T_m] \cap (P_0, T_\ell]$ are handled by pairing
-$\theta_p$ with $\theta_p + \pi$, applying the symmetrized split~\eqref{eq:sym-split}
+model via~\eqref{eq:rat-mv} (for $\PP$) or~\eqref{eq:rat-lg-E0} (for $\PP_0$
+under RH), the $k = 1$ prime shifts for
+$p \in (T_{m-1}, T_m] \cap (P_0, T_\ell]$ are handled by pairing $\theta_p$
+with $\theta_p + \pi$, applying the symmetrized identity
+$A_+ B_+ - A_- B_- = (A_+ - A_-)\frac{B_+ + B_-}{2} + \frac{A_+ + A_-}{2}(B_+ - B_-)$
 to $A_\pm := (\widehat{F}(\theta_p^\pm))^{2q}$ and
-$B_\pm := P_m(\widehat{Y}_m(\theta_p^\pm) - u_m)$, and bounding $A_+ - A_-$ via
-\eqref{eq:mom-exp-2} and $B_+ - B_-$ via Lemma~\ref{lem:bernstein} and
-\eqref{eq:mom-exp-1}. Using~\eqref{eq:mom-exp-1} and
-$(2q / (e\mu w_0))^{2q} \le e^{-\mu w_0 + 2}$ factors the resulting random sum
-over the $\ell$ blocks under the two-sided tilt $e^{\pm\mu \widehat{F}}$.
+$B_\pm := P_m(\widehat{Y}_m(\theta_p^\pm) - u_m)$, and converting powers to
+exponentials via $t^{2q} \le (2q/(e\mu))^{2q} e^{\mu t}$ and
+$4 q h t^{2q-1} \le 2 e \mu h (2q/(e\mu))^{2q} e^{\mu t}$ (from
+$x \le e^{x - 1}$), together with Lemma~\ref{lem:bernstein} for $B_+ - B_-$.
+Using $(2q / (e\mu w_0))^{2q} \le e^{-\mu w_0 + 2}$ factors the resulting random
+sum over the $\ell$ blocks under the two-sided tilt $e^{\pm\mu \widehat{F}}$.
 Define the tilted probability law $Q_i$ on block~$i$ by
 $\mathrm{d}Q_i / \mathrm{d}\PP_r \propto e^{\lambda \widehat{Y}_i \pm \mu \widehat{F}_i}$.
 Because $\Delta_1 = C_1' L_2$ is enlarged, the Jensen shift of $\widehat{Y}_i$
@@ -1169,7 +1052,8 @@ under $Q_i$ satisfies
 $\lvert \E_{Q_i}[\widehat{Y}_i] - \lambda\sigma_i^2\rvert \ll_c \lvert\mu\rvert z_\ell^2 \asymp w_0 \ll \Delta_1^2, c_i^2$,
 so the off-support bump errors remain exponentially small and the two-tilted
 local Berry--Esseen estimate on block~$1$ gives the prefactor $\ll \sigma_{\ell,j}^{-1}$.
-Combining~\eqref{eq:joint-cumulant} with~\eqref{eq:amgm-quad} yields
+Combining~\eqref{eq:joint-cumulant} with the square completion
+$-\mu w_0 + C_1^* z_\ell^2(\mu + \mu^2) = -\frac{w_0^2}{8 C_1^* z_\ell^2} + \frac{C_1^*}{2} z_\ell^2 - \frac{(w_0 - 2 C_1^* z_\ell^2)^2}{8 C_1^* z_\ell^2}$ yields
 \[
   -\mu w_0 - \lambda u + \mathcal{K}(\lambda, \pm\mu)
   \le -\frac{u^2}{2\sigma_{\ell,j}^2} - \frac{w_0^2}{8 C_1^* z_\ell^2} + \frac{C_1^*}{2} z_\ell^2 + O_{c,B}(1)
@@ -1183,29 +1067,6 @@ $\ell = 1$), proving~\eqref{eq:prop33}.
 \end{proof}
 
 \subsection{Multi-Scale Lower-Barrier Tail Bound}
-To evaluate the multi-scale prime-block Markov bounds on
-$S(x; t) - S_\ell^{(x)}(t)$, we first isolate two elementary convexity and
-integer-product inequalities.
-
-\begin{lemma}[Multi-Scale $h_c(m)$ Minimum and Block-Length Product Bound]\label{lem:multiscale-hc}
-For all $c, m > 0$,
-\[
-  c - 1 - c\log c \le m - 1 - c\log m;
-\]
-in particular, $h_8(m) := m - 1 - 8\log m \ge 7 - 8\log 8$ and
-$h_6(m) := m - 1 - 6\log m \ge 5 - 6\log 6$. Moreover, for all integers
-$1 \le r < J$,
-\[
-  (r + 1)(J - r) = J + r(J - 1 - r) \ge J.
-\]
-\end{lemma}
-
-\begin{proof}
-Apply $\log(m/c) \le m/c - 1$, multiply by $c > 0$, and rearrange. The integer
-identity $(r+1)(J-r) = J + r(J-1-r)$ is immediate, and $r \ge 1, J - 1 - r \ge 0$
-gives $(r+1)(J-r) \ge J$.
-\end{proof}
-
 \begin{proposition}[Multi-Scale Lower-Barrier Tail Bound]\label{prop:seam-b}
 Assume RH and let $c > 0$, $B \ge 1$, $C_0 \ge 1$. There exist constants
 $C_{\mathrm{lb}}, C' > 0$, $\theta_0 \in (0, \frac{1}{100}]$, and
@@ -1259,19 +1120,20 @@ $\sigma_r^2 \le 2 C_b^2 m^2 / (r + 1)$. Choosing
 $q_r := \lfloor a_\ell W / (r + 1) \rfloor$ (so $(Q_r^{(1)})^{q_r}$ is
 homogeneous of length $\le T^{a_\ell}$), Proposition~\ref{prop:localized-mvt},
 Stirling's bound $q_r! \le 3\sqrt{q_r}\,(q_r / e)^{q_r}$, and
-$(r + 1) m \ge J$ (Lemma~\ref{lem:multiscale-hc}) yield
+$(r + 1) m = J + r(J - 1 - r) \ge J$ yield
 \[
   \frac{q_r!\,(\sigma_r^2)^{q_r}}{\bigl(w_0 / (4 m^2)\bigr)^{2 q_r}}
   \le 3\sqrt{q_r}\left(\frac{512 C_b^2 m^8}{e W M^2}\right)^{q_r}
   = 3\sqrt{q_r}\,e^{-q_r L_r},
 \]
-where
+where, writing $h_8(m) := m - 1 - 8\log m \ge 7 - 8\log 8$ (from
+$\log(m/8) \le m/8 - 1$),
 \[
   L_r
   \ge (r + 1) + 2\log M + h_8(m) - \log\frac{512 C_b^2}{e}
   \ge (r + 1) + 2\log M - C_3
 \]
-with $C_3 := \log(512 C_b^2 / e) + 8\log 8 - 7$ by Lemma~\ref{lem:multiscale-hc}.
+with $C_3 := \log(512 C_b^2 / e) + 8\log 8 - 7$.
 Since $(1 - a_\ell) W \le 1$, $q_r(r+1) \ge W - J - 1$, and $q_r \ge W / (2J)$,
 once $\theta_0 = \theta_0(c)$ is small enough that $2\log(\log J + \log c) - C_3 \ge 4$
 we obtain $q_r L_r \ge W + W / \log W$. Summing over $1 \le r < J$ and using
@@ -1304,8 +1166,9 @@ Steinhaus model so $\E_r[\lvert\widehat{E}_1^{\mathrm{hol}}\rvert^2] \le e^{\fra
 and on $\lvert P_1\rvert \le V/2$ the Taylor bound yields
 $\mathbf{1}_{S_1 \in [u-1, u]} \le 4 e^{1 - u} \lvert E_1^{\mathrm{hol}}\rvert^2$,
 cancelling $u$ identically in $e^V \cdot e^{-u} \cdot e^{-(V-u)}$ (Proposition~\ref{prop:seam-c}).
-Above $V_0$, Propositions~\ref{prop:bf-littlewood} and~\ref{prop:bfh-lem71}
-close the extreme tail $[V_0, C_{\mathrm{BF}} L_T]$ for both $\PP$ and $\PP_0$.
+Above $V_0$, Lemma~\ref{lem:bf-littlewood}, \cite[Lemma~7.1]{BuiFloreaHeycock2026}
+(for $\PP$), and Proposition~\ref{prop:bfh-lem71} (for $\PP_0$) close the
+extreme tail $[V_0, C_{\mathrm{BF}} L_T]$.
 
 Define the fixed-cutoff prime sum
 \[
@@ -1314,26 +1177,6 @@ Define the fixed-cutoff prime sum
   \qquad \sigma_P^2 := \sum_{p \le x_0} \lvert b_\delta(p; x_0)\rvert^2 p^{-1-2\delta}.
 \]
 By Mertens' estimate, $\sigma_P^2 \le \min(L_\delta, 1.01 L_2) + O_c(L_3^2)$.
-We first isolate the two analytic inequalities controlling Case~A and Case~B of
-Proposition~\ref{prop:seam-c}.
-
-\begin{lemma}[Case A Decay Slope and Case B Holomorphic Truncation]\label{lem:seam-c-alg}
-We have
-\begin{equation}\label{eq:seam-c-alg}
-  \frac{60}{4.04\,e} > 5,
-  \qquad \text{and} \qquad
-  \frac{8}{7}\left(\frac{e}{8}\right)^{2V} \le \frac{1}{2}\,e^{-V/4}
-  \quad (\forall\,V \ge 1).
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-Using $e < 2.7183$, $4.04 e < 11 < 12$, so $60 / (4.04 e) > 5$. For the second
-inequality, $e < 2.72 < 1.4^4$ implies $e^{1/4} \le 1.4$, whence
-$(e/8)^2 e^{1/4} \le (2.72/8)^2 \cdot 1.4 < 7/16$. Raising to the power $V \ge 1$
-gives $(e/8)^{2V} e^{V/4} \le (7/16)^V \le 7/16$, and multiplying by
-$\frac{8}{7} e^{-V/4}$ yields~\eqref{eq:seam-c-alg}.
-\end{proof}
 
 \begin{proposition}[{Fixed-$x_0$ Holomorphic Exponential Tilt on $[60 L_2, V_0]$}]\label{prop:seam-c}
 Assume RH, and let $c > 0$, $C_0' \ge 1$, and $\varepsilon > 0$. There exists
@@ -1362,7 +1205,7 @@ Markov's inequality of order $2q$ with the ordinary Montgomery--Vaughan mean
 value theorem (for $\PP$) and the homogeneous zero-average moment bound
 of~\cite[Theorem~3.1]{BuiFloreaMilinovich2024} (for $\PP_0$) gives
 $\PP_*(\lvert P_1\rvert > V/2) \ll q! (\sigma_P^2)^q / (V/2)^{2q} \le 3\sqrt{q}\,e^{-q}$.
-Since $V \ge 60 L_2$, Lemma~\ref{lem:seam-c-alg} gives
+Since $V \ge 60 L_2$ and $4.04 e < 12$, we have
 $q \ge \frac{60}{4.04 e} V - 1 > 5 V - 1$, so
 $\int_{60 L_2}^{V_0} e^V \PP_*(\lvert P_1\rvert > V/2)\dd V \le \varepsilon / 2$
 for large $T_0$.
@@ -1389,8 +1232,8 @@ via ordinary Montgomery--Vaughan (for $\PP$) and
 tail $Q_{\mathrm{sq}}^{>x_0}$ ($x_0 < p \le \sqrt{x}$, length at most
 $x = T^{J/W} = T^{o(1)}$), the variance satisfies
 $\sigma^2(Q_{\mathrm{sq}}^{>x_0}) \ll_c L_3^2 x_0^{-1} = L_3^2 \exp(-L_T L_2^{-30})$,
-so already the $q = 1$ (second-moment) Markov bound via
-Theorem~\ref{thm:rational-mvt}(1) and~\cite[Theorem~3.1]{BuiFloreaMilinovich2024}
+so already the $q = 1$ (second-moment) Markov bound via~\eqref{eq:rat-mv}
+and~\cite[Theorem~3.1]{BuiFloreaMilinovich2024}
 yields $\ll_c L_3^2 x_0^{-1} \ll e^{-10 V}$.
 
 For the main pieces $Q_0^{\mathrm{mid}}$ and $Q_r^{(1)}$, let
@@ -1405,7 +1248,7 @@ $\lvert z\rvert = \frac{1}{2}\lvert P_1\rvert \le V/4$, Stirling's bound on the
 Taylor tail $\sum_{n > N} \lvert z\rvert^n / n!$ (with $N + 1 > 2V$ and
 ratio $\lvert z\rvert / (N + 2) < \frac{1}{8}$) yields
 $\lvert e^z - E_N(z)\rvert \le \frac{8}{7}(e/8)^{2V} \le \frac{1}{2} e^{-V/4} \le \frac{1}{2}\lvert e^z\rvert$
-by Lemma~\ref{lem:seam-c-alg}, whence
+(since $(e/8)^2 e^{1/4} < \frac{7}{16}$ for $V \ge 1$), whence
 $\lvert E_1^{\mathrm{hol}}\rvert \ge \frac{1}{2} e^{S_1 / 2}$ and
 \[
   \mathbf{1}_{S_1 \in [u-1, u]}\,\mathbf{1}_{\lvert P_1\rvert \le V/2}
@@ -1423,7 +1266,7 @@ Steinhaus model,
 Setting $a_0 := 1 - 2\beta_0 V - 5 L_2 / L_T$, each ordinary product
 $H := E_1^{\mathrm{hol}} \cdot Q$ (with $Q = (Q_0^{\mathrm{mid}})^{q_0}$ or
 $Q = (Q_r^{(1)})^{q_r}$) has length at most $T L_T^{-5}$. For $\PP_0$ under RH,
-evaluating $\E_0[\lvert H\rvert^2]$ via Corollary~\ref{cor:rat-lg-E0} (with
+evaluating $\E_0[\lvert H\rvert^2]$ via~\eqref{eq:rat-lg-E0} (with
 $X_2 = 1$) gives a $k=1$ prime shift supported solely on $p \le x_0$ (primes
 $p > x_0$ vanish by homogeneity of $Q$). Separating small primes $p \le L_3^3$ (contributing $O_c(L_3^4 / L_T)$) and
 writing $\frac{1}{2}\widehat{P}_1 = z_0 + h e^{-i\theta_p}$ for
@@ -1440,7 +1283,7 @@ summing $(\log p) / p$ over $L_3^3 < p \le x_0$ and dividing by $L_T$ gives a
 total relative shift $O_c(L_3 \log x_0 / L_T) = O_c(L_3 \beta_0) = o(1)$.
 Multiplying the multi-scale Markov bound $\ll e^{-W - W/(2\log W)}$ by
 $4 e^{1-u} \delta^{-\frac{1}{4}} e^{O_c(L_3^2)}$ and $e^V$ cancels $u$
-identically (Lemma~\ref{lem:range2-alg}(3)), leaving
+identically (since $V - u - W = 0$), leaving
 \[
   e^V \PP_*\bigl(W_\delta > V,\ \lvert P_1\rvert \le V/2\bigr)
   \ll_c (V + 3)\,\delta^{-\frac{1}{4}} \exp\!\left(O_c(L_3^2) - \frac{29 L_2}{2\log(29 L_2)}\right)
@@ -1450,17 +1293,20 @@ Integrating over $[60 L_2, V_0]$ (length $\le C_0' L_2^3$) yields at most
 $\frac{\varepsilon}{2}\delta^{-\frac{1}{4}}$ for large $T_0$, completing~\eqref{eq:prop41}.
 \end{proof}
 
-To close the extreme tail above $V_0$ for both $\PP$ and $\PP_0$, we establish
-the pointwise Littlewood ceiling (adapted from~\cite{BuiFlorea2024}) and the
-extreme tail integral on $[V_0, C_* L_T]$ (extending~\cite[Lemma~7.1]{BuiFloreaHeycock2026}
-to the discrete RH zero average $\PP_0$).
+To close the extreme tail above $V_0$, we recall the known pointwise ceiling
+from~\cite[Lemma~2.2]{BuiFlorea2024} (formalized directly from Mathlib for
+completeness) and extend the extreme-tail integral on $[V_0, C_* L_T]$ of
+Bui--Florea--Heycock~\cite[Lemma~7.1]{BuiFloreaHeycock2026} (whose continuous
+case $\PP$ is already proved in~\cite{BuiFloreaHeycock2026} and formalized
+from Mathlib in \path{lean/MicroWindow/SeamC/BFHLemma71.lean}) to the discrete
+RH zero average $\PP_0$.
 
-\begin{proposition}[Adapted from~\cite{BuiFlorea2024}, Lemma~2.2]\label{prop:bf-littlewood}
+\begin{lemma}[Known Pointwise Ceiling; \cite{BuiFlorea2024}, Lemma~2.2; formalized for completeness]\label{lem:bf-littlewood}
 Assume RH. For every $c > 0$, there exist $C_{\mathrm{BF}} \ge 1$ and
 $T_{\mathrm{BF}} \ge \exp(\exp 3)$ such that uniformly for all
 $T \ge T_{\mathrm{BF}}$, $c L_T^{-1} \le \delta \le \frac{1}{2}$, and
 $t \in [T, 2T]$, we have $W_\delta(t) \le C_{\mathrm{BF}} L_T$.
-\end{proposition}
+\end{lemma}
 
 \begin{proof}
 Evaluate the uniform Carneiro--Chandee explicit formula~\eqref{eq:cc-uniform} at
@@ -1481,14 +1327,15 @@ Combining both bounds yields $W_\delta(t) \le C_{\mathrm{BF}} L_T$ uniformly
 for all $t \in [T, 2T]$.
 \end{proof}
 
-\begin{proposition}[Extreme Tail Integral on {$[V_0, C_* L_T]$} for $\PP$ and $\PP_0$; extending~\cite{BuiFloreaHeycock2026}, Lemma~7.1]\label{prop:bfh-lem71}
+\begin{proposition}[Discrete Zero Extreme-Tail Integral on {$[V_0, C_* L_T]$}; extending~\cite{BuiFloreaHeycock2026}, Lemma~7.1 to $\PP_0$]\label{prop:bfh-lem71}
 Assume RH. For every $c > 0$, $C_* \ge 1$, and $\varepsilon > 0$, there exists
 $T_{71} \ge \exp(\exp(\exp(\exp 3)))$ such that uniformly for all $T \ge T_{71}$,
 $c L_T^{-1} \le \delta \le \frac{1}{2}$, and $C_0'' \ge 10^7$,
 \[
-  \int_{V_0(C_0'', T)}^{C_* L_T} e^V \PP_*\bigl(W_\delta > V\bigr)\dd V \le \varepsilon,
+  \int_{V_0(C_0'', T)}^{C_* L_T} e^V \PP_0\bigl(W_\delta > V\bigr)\dd V \le \varepsilon.
 \]
-for both $\PP_* = \PP$ and $\PP_* = \PP_0$.
+(The identical bound for $\PP$ is~\cite[Lemma~7.1]{BuiFloreaHeycock2026},
+formalized from Mathlib for completeness in \path{lean/MicroWindow/SeamC/BFHLemma71.lean}.)
 \end{proposition}
 
 \begin{proof}
@@ -1507,12 +1354,12 @@ $\frac{1}{4}, \frac{1}{4}, \frac{1}{4(J-r)^2}$, one piece exceeds its assigned
 threshold. On $Q_0$ and each $Q_r^{(1)}$ ($1 \le r < J$), choose homogeneous
 moment orders $q_0 := \lfloor V \rfloor$ and $q_r := \lfloor V / (r + 1) \rfloor$,
 so every resulting power $Q^q$ is an ordinary homogeneous Dirichlet polynomial
-of length at most $X_{\max} = T L_T^{-4}$; for $\PP$, ordinary
-Montgomery--Vaughan (Theorem~\ref{thm:rational-mvt}(1) with $X_2 = 1$) yields
-$\E[\lvert Q\rvert^{2q}] \ll q! (\sigma_Q^2)^q$, and for $\PP_0$ under RH,
-\cite[Theorem~3.1]{BuiFloreaMilinovich2024} (or Corollary~\ref{cor:rat-lg-E0}
+of length at most $X_{\max} = T L_T^{-4}$; under RH,
+\cite[Theorem~3.1]{BuiFloreaMilinovich2024} (or~\eqref{eq:rat-lg-E0}
 with $X_2 = 1$, where every $k = 1$ prime shift vanishes by homogeneity of
-$Q^q$) yields the identical bound $\E_0[\lvert Q\rvert^{2q}] \ll q! (\sigma_Q^2)^q$.
+$Q^q$) yields $\E_0[\lvert Q\rvert^{2q}] \ll q! (\sigma_Q^2)^q$ (for $\PP$,
+ordinary Montgomery--Vaughan~\eqref{eq:rat-mv} with $X_2 = 1$ gives the
+identical moment bound, reproducing~\cite[Lemma~7.1]{BuiFloreaHeycock2026}).
 \begin{itemize}
   \item \emph{Block $Q_0$:} Every prime $p \le X_{\max}^{1/V}$ satisfies
   $u_p = \log p / \log x \le 1/J$, while $\log(1 + \lambda^{-1}) \le 2J$
@@ -1521,7 +1368,7 @@ $Q^q$) yields the identical bound $\E_0[\lvert Q\rvert^{2q}] \ll q! (\sigma_Q^2)
   $w_\lambda(u_p) \le C_b := 1 + 2 C_w = O(1)$, so $\sigma_{Q_0}^2 \le 2 C_b^2 L_2$.
   At $q_0 = \lfloor V \rfloor$ and threshold $V M'/(8J)$, the Markov base is
   at most $\frac{128 C_b^2 L_2 J^2}{e V (M')^2} \ll C_b^2 / C_0'' < e^{-5}$
-  (for $C_0'' \ge 10^7$), yielding $\PP_*(\Re Q_0 > \frac{V M'}{8J}) \ll e^{-5V}$.
+  (for $C_0'' \ge 10^7$), yielding $\PP_0(\Re Q_0 > \frac{V M'}{8J}) \ll e^{-5V}$.
   \item \emph{Prime squares $Q_{\mathrm{sq}}$:} For $V > L_2^3$, the trivial
   bound $\lvert Q_{\mathrm{sq}}(t)\rvert \ll J L_2 = o(V M'/J)$ holds
   deterministically. For $V \in [V_0, L_2^3]$, split $Q_{\mathrm{sq}}$ at
@@ -1536,9 +1383,9 @@ $Q^q$) yields the identical bound $\E_0[\lvert Q\rvert^{2q}] \ll q! (\sigma_Q^2)
   $\sigma_r^2 \ll (C_* \log(2 C_*))^2 \ll m^2 / (r + 1)$ (since $m \gg L_3$);
   for larger $r$, Mertens' estimate gives $\sigma_r^2 \le 2 C_b^2 m^2 / (r + 1)$.
   The identical multi-scale $h_8(m)$ calculation of Proposition~\ref{prop:seam-b}
-  (via Lemma~\ref{lem:multiscale-hc}) yields $\ll \exp(-V - V/\log V)$.
+  yields $\ll \exp(-V - V/\log V)$.
 \end{itemize}
-Combining all pieces gives $\PP_*(W_\delta > V) \ll \exp(-V - V / \log V)$
+Combining all pieces gives $\PP_0(W_\delta > V) \ll \exp(-V - V / \log V)$
 uniformly across $[V_0, C_* L_T]$, and integrating against $e^V$ gives
 $\ll \int_{V_0}^\infty e^{-V/\log V}\dd V \le \varepsilon$ for large $T_{71}$.
 \end{proof}
@@ -1549,44 +1396,20 @@ $\ll \int_{V_0}^\infty e^{-V/\log V}\dd V \le \varepsilon$ for large $T_{71}$.
 All analytic pieces are now in place; this final section assembles them into
 Theorem~\ref{thm:micro-window}, Corollary~\ref{cor:endpoint}, and
 Corollary~\ref{cor:subcritical} across the entire shift range
-$c L_T^{-1} \le \delta \le \frac{1}{2}$. First, Lemma~\ref{lem:range2-alg}
-records three exact algebraic identities that govern the intermediate Fubini
-Gaussian integral, the closed endpoint $\kappa = \frac{1}{2}$ inequality, and
-the $u$-cancellation in Proposition~\ref{prop:seam-c}. Next,
+$c L_T^{-1} \le \delta \le \frac{1}{2}$. First,
 Proposition~\ref{prop:bfh-aux-large} supplies the auxiliary multi-scale barrier
 bounds (extending~\cite[Lemmas~6.1, 6.2, 6.5]{BuiFloreaHeycock2026} to $\PP_0$
 via Proposition~\ref{prop:localized-mvt}) and the large-shift regime
 $\delta L_T \ge L_2^{13}$ (extending~\cite[\S3]{BuiFloreaHeycock2026} to $\PP_0$
-via Theorem~\ref{thm:rational-mvt}(3)). Indexing the lower-barrier unit bins
+via Proposition~\ref{prop:rational-lg}). Indexing the lower-barrier unit bins
 from the right by $W = c_\ell + m$ makes the summation indices independent of
 $V$, allowing both Corollary~\ref{cor:endpoint} (pointwise at
 $\kappa \le \frac{1}{2}$) and Theorem~\ref{thm:micro-window} (via Fubini over
-$V \in [\frac{1}{8} L_\delta, 60 L_2]$ plus Propositions~\ref{prop:seam-c},
-\ref{prop:bf-littlewood}, and~\ref{prop:bfh-lem71}) to close cleanly. Finally,
-Corollary~\ref{cor:subcritical} follows directly from Theorem~\ref{thm:micro-window}
-and Corollary~\ref{cor:endpoint} by a three-region pointwise majorization and an
-elementary integer Gaussian sum bound.
-
-\begin{lemma}[Fubini Completion, Endpoint $\kappa \le \frac{1}{2}$, and $u$-Cancellation]\label{lem:range2-alg}
-For all $V, u, R \in \R$ and $L_\delta > 0$:
-\begin{enumerate}
-  \item $V - \frac{u^2}{L_\delta} - (V - u) = \frac{L_\delta}{4} - \frac{(u - L_\delta/2)^2}{L_\delta} \le \frac{L_\delta}{4}$.
-  \item If $\kappa \le \frac{1}{2}$ and $u \le V := \kappa L_\delta$, then with
-  $W := V - u \ge 0$,
-  \[
-    -\frac{u^2}{L_\delta} - W
-    = -\frac{V^2}{L_\delta} + (2\kappa - 1) W - \frac{W^2}{L_\delta}
-    \le -\frac{V^2}{L_\delta}.
-  \]
-  \item $V - u + \frac{1}{4} L_\delta - (V - u) - R = \frac{1}{4} L_\delta - R$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-Each identity is verified directly by clearing the denominator $L_\delta > 0$
-and expanding; the inequalities follow from $(u - L_\delta/2)^2 \ge 0$,
-$(2\kappa - 1) W \le 0$, and $W^2 / L_\delta \ge 0$.
-\end{proof}
+$V \in [\frac{1}{8} L_\delta, 60 L_2]$ plus Proposition~\ref{prop:seam-c},
+Lemma~\ref{lem:bf-littlewood}, and Proposition~\ref{prop:bfh-lem71}) to close
+cleanly. Finally, Corollary~\ref{cor:subcritical} follows directly from
+Theorem~\ref{thm:micro-window} and Corollary~\ref{cor:endpoint} by a
+three-region pointwise majorization and an elementary integer Gaussian sum bound.
 
 To state the auxiliary multi-scale barrier partition explicitly, define for
 $1 \le \ell \le K$ the good-barrier event
@@ -1597,8 +1420,11 @@ $A_\ell := \{S_{\ell-1}^{(j)} \in [L_{\ell-1}, U_{\ell-1}]\ \forall\, j \ge \ell
 $\mathcal{U}_\ell := G_{\ell-1} \cap A_\ell \cap \{\exists\, j \in [\ell, K] : S_\ell^{(j)} > U_\ell\}$
 (with $G_0 := \R$).
 
-\begin{proposition}[Auxiliary Multi-Scale Events and Large-Shift Regime for $\PP$ and $\PP_0$; extending~\cite{BuiFloreaHeycock2026}]\label{prop:bfh-aux-large}
-Assume RH.
+\begin{proposition}[Auxiliary Multi-Scale Events and Large-Shift Regime; known for $\PP$ (\cite{BuiFlorea2024,BuiFloreaHeycock2026}), extended to $\PP_0$]\label{prop:bfh-aux-large}
+Assume RH. (The continuous $\PP$ bounds below are due to~\cite{BuiFlorea2024}
+and~\cite{BuiFloreaHeycock2026} and are formalized from Mathlib for completeness;
+the new content is their extension to $\PP_0$ together with the $\kappa_0$-independent
+threshold $T_{\mathrm{lg}}$.)
 \begin{enumerate}
   \item \emph{(Auxiliary multi-scale events on $c L_T^{-1} \le \delta$, $\delta L_T \le L_2^{13}$, $\delta \le \frac{1}{2}$.)}
   For every $c > 0$ and small $\theta \le \theta_0(c)$, there exist constants
@@ -1632,9 +1458,9 @@ Assume RH.
 \emph{Part (1).} For the first bound, $\max_{1 \le m \le K} \lvert S_1^{(m)}\rvert > C_0 L_2$
 is bounded by a union bound over $1 \le m \le K = O(L_3)$ and Markov's
 inequality of order $2q = 2\lfloor 200 L_2 \rfloor$ on the prime and prime-square
-sums of $S_1^{(m)}$ (length $T_1^{2q} \le T^{L_2^{-28}}$); both $\E$ (via
-Theorem~\ref{thm:rational-mvt}(1)) and $\E_0$ (via
-\cite[Theorem~3.1]{BuiFloreaMilinovich2024} / Corollary~\ref{cor:rat-lg-E0})
+sums of $S_1^{(m)}$ (length $T_1^{2q} \le T^{L_2^{-28}}$); both $\E$
+(via~\eqref{eq:rat-mv}) and $\E_0$ (via
+\cite[Theorem~3.1]{BuiFloreaMilinovich2024} / \eqref{eq:rat-lg-E0})
 yield $\ll K e^{-130 L_2} \le e^{-126 L_2}$ for sufficiently large $C_0$.
 For the remaining three barrier events ($G_K \cap \{W_\delta > V\}$,
 $G_{\ell-1} \cap A_\ell^c$, and $\mathcal{U}_\ell$), each event is covered by
@@ -1660,8 +1486,9 @@ Write $S(x_{\mathrm{big}}; t) = \Re(P_{\mathrm{big}}(t) + Q_{\mathrm{sq}}^{\math
 with primes $p \le x_{\mathrm{big}}$ and prime squares $p^2 \le x_{\mathrm{big}}$.
 For the critical negative moment, split the layer-cake integral at $60 L_2$
 and $V_0$: the tails $[60 L_2, V_0]$ and $[V_0, C_{\mathrm{BF}} L_T]$ are
-bounded directly by Propositions~\ref{prop:seam-c} and~\ref{prop:bfh-lem71}
-(valid uniformly for all $\delta \ge L_T^{-1}$). On $W_\delta \le 60 L_2$, the event
+bounded directly by Proposition~\ref{prop:seam-c} and by
+\cite[Lemma~7.1]{BuiFloreaHeycock2026} (for $\PP$) / Proposition~\ref{prop:bfh-lem71}
+(for $\PP_0$), all valid uniformly for $\delta \ge L_T^{-1}$. On $W_\delta \le 60 L_2$, the event
 $\{\lvert P_{\mathrm{big}}\rvert > 30 L_2\} \cup \{\lvert Q_{\mathrm{sq}}^{\mathrm{big}}\rvert > 30 L_2\}$
 has probability $\ll e^{-300 L_2}$ by homogeneous Markov bounds of order
 $q = \lfloor 300 L_2 \rfloor$ (lengths $x_{\mathrm{big}}^{2q} \le T^{600 L_2^{-11}} \ll T L_T^{-5}$,
@@ -1670,7 +1497,8 @@ $\ll e^{60 L_2 - 300 L_2} = o(1)$). On the remaining main set
 $\{\lvert P_{\mathrm{big}}\rvert \le 30 L_2,\ \lvert Q_{\mathrm{sq}}^{\mathrm{big}}\rvert \le 30 L_2\}$,
 write $Q_{\mathrm{sq}}^{\mathrm{big}} = Q_{\mathrm{sq}}^{\le 100} + Q_{\mathrm{sq}}^{>100}$
 (absorbing the finite sum $p \le 100$ into $O(1)$) and set
-$N := \lfloor 240 L_2 \rfloor$. By Lemma~\ref{lem:seam-c-alg},
+$N := \lfloor 240 L_2 \rfloor$. By the truncated holomorphic exponential bound
+of Proposition~\ref{prop:seam-c},
 $\lvert E_N(\frac{1}{2} P_{\mathrm{big}})\rvert \ge \frac{1}{2} e^{\frac{1}{2}\Re P_{\mathrm{big}}}$
 and $\lvert E_N(\frac{1}{2} Q_{\mathrm{sq}}^{>100})\rvert \ge \frac{1}{2} e^{\frac{1}{2}\Re Q_{\mathrm{sq}}^{>100}}$,
 so $e^{S(x_{\mathrm{big}}; t)} \ll \lvert H_{\mathrm{big}}(t)\rvert^2$
@@ -1686,7 +1514,7 @@ independence across primes,
 $\E_r[\lvert\widehat{H}_{\mathrm{big}}\rvert^2] \le \prod_{p \le x_{\mathrm{big}}} (1 + \frac{1}{4}\lvert c_1(p)\rvert^2 + O(p^{-\frac{3}{2}})) \le e^{\frac{1}{4}\sigma^2(P_{\mathrm{big}}) + O(1)} \ll \delta^{-\frac{1}{4}}$.
 For $\PP$, ordinary Montgomery--Vaughan yields
 $I_{-\frac{1}{2}}(\delta, T) \le C_{\mathrm{lg}} \delta^{-\frac{1}{4}}$; for
-$\PP_0$ under RH, Corollary~\ref{cor:rat-lg-E0} (with $X_2 = 1$) bounds the
+$\PP_0$ under RH, \eqref{eq:rat-lg-E0} (with $X_2 = 1$) bounds the
 $k = 1$ prime shifts on $p \le x_{\mathrm{big}}$ by applying the Fundamental
 Theorem of Calculus to
 $s \mapsto \lvert E_N(z_1 + s h_1 e^{-i\theta_p})\rvert^2 \lvert E_N(z_2 + h_2 e^{-2i\theta_p})\rvert^2$
@@ -1708,7 +1536,7 @@ $R := 10^4 \Delta^8 L_2 \asymp L_2^5$. Its degree satisfies
 $d = \lfloor 200 R \Delta^8 \rfloor \ll L_2^9$, so the resulting rational
 Dirichlet polynomial has numerator and denominator lengths
 $X_1, X_2 \le x_{\mathrm{big}}^{2d} \le T^{O(L_2^{-3})} \ll T^{\frac{1}{4}}$.
-Applying Theorem~\ref{thm:rational-mvt}(1), Corollary~\ref{cor:rat-lg-E0}, and
+Applying~\eqref{eq:rat-mv}, \eqref{eq:rat-lg-E0}, and
 Lemma~\ref{lem:bernstein} (with $\theta_p \mapsto \theta_p + \pi$ pairing
 leaving $\cos(2\theta_p)$ invariant as in Proposition~\ref{prop:localized-mvt},
 and only the finite range $p \le 10^8$ absorbed deterministically into $O(1)$)
@@ -1742,10 +1570,10 @@ endpoint $u = L_\ell - m \in [L_\ell', L_\ell]$). Applying Proposition~\ref{prop
 to every contributing bin (all of which satisfy the exact domain hypothesis
 $u \in [-C_0 L_2, L_1 + 1]$ for $\ell = 1$ and $u \in [L_\ell', L_\ell]$ for
 $\ell \ge 2$), and then extending the resulting nonnegative upper bound over
-all $0 \le m \le M(\ell)$ so the summation limits are independent of $V$, we
-use Lemma~\ref{lem:range2-alg}(2) (since $V / L_\delta \le \frac{1}{2}$) to
-replace $-u^2 / L_\delta - W \le -V^2 / L_\delta$. The remaining deterministic
-triple sum satisfies
+all $0 \le m \le M(\ell)$ so the summation limits are independent of $V$,
+completing the square at $\kappa := V / L_\delta \le \frac{1}{2}$ gives
+$-u^2 / L_\delta - W = -V^2 / L_\delta + (2\kappa - 1) W - W^2 / L_\delta \le -V^2 / L_\delta$.
+The remaining deterministic triple sum satisfies
 \[
   \sum_{\ell=1}^K \sum_{j=\ell}^K \sum_{m=0}^{M(\ell)}
     \exp\!\left(-\frac{c_\ell + m}{2\log(c_\ell + m)} + C' z_\ell^2\right)
@@ -1770,7 +1598,7 @@ strictly on $c$ and is independent of $\kappa_0$.
 Fix $c > 0$. When $\delta L_T \ge L_2^{13}$, inequalities~\eqref{eq:thm2-cont}
 and~\eqref{eq:thm2-disc} hold directly by Proposition~\ref{prop:bfh-aux-large}(2).
 Suppose now that $c L_T^{-1} \le \delta \le \frac{1}{2}$ and
-$\delta L_T \le L_2^{13}$. By Proposition~\ref{prop:bf-littlewood},
+$\delta L_T \le L_2^{13}$. By Lemma~\ref{lem:bf-littlewood},
 $W_\delta(t) \le C_{\mathrm{BF}} L_T$ on $[T, 2T]$, so the layer-cake identity
 at lower threshold $A := \frac{1}{8} L_\delta$ yields
 \[
@@ -1792,7 +1620,7 @@ with $V_0 = V_0(10^7, T)$. We bound the four pieces in turn:
   $\int_\R L_\delta^{-\frac{1}{2}} e^{V - V^2 / L_\delta}\dd V = \sqrt{\pi}\,\delta^{-\frac{1}{4}}$
   (and $\int_0^{60 L_2} e^{V - 126 L_2}\dd V \le e^{-66 L_2} \le \delta^{-\frac{1}{4}}$).
   For each lower-barrier term $(\ell, j, m)$ with $W = c_\ell + m$,
-  Lemma~\ref{lem:range2-alg}(1) rewrites
+  completing the square rewrites
   $V - \frac{(V - W)^2}{L_\delta} - W = \frac{1}{4} L_\delta - \frac{(V - W - \frac{1}{2} L_\delta)^2}{L_\delta}$,
   so integrating over $V$ yields at most
   $C_{\mathrm{lb}}\sqrt{\pi}\,\delta^{-\frac{1}{4}} \exp(-W/(2\log W) + C' z_\ell^2)$,
@@ -1801,14 +1629,15 @@ with $V_0 = V_0(10^7, T)$. We bound the four pieces in turn:
   $C_{\mathrm{int}}\,\delta^{-\frac{1}{4}}$.
   \item On $[60 L_2, V_0]$, Proposition~\ref{prop:seam-c} with $\varepsilon = 1$
   gives $\le \delta^{-\frac{1}{4}}$.
-  \item On $[V_0, C_{\mathrm{BF}} L_T]$, Proposition~\ref{prop:bfh-lem71} with
-  $C_* = C_{\mathrm{BF}}$ and $\varepsilon = 1$ gives $\le 1 \le \delta^{-\frac{1}{4}}$.
+  \item On $[V_0, C_{\mathrm{BF}} L_T]$, \cite[Lemma~7.1]{BuiFloreaHeycock2026}
+  (for $\PP$) and Proposition~\ref{prop:bfh-lem71} (for $\PP_0$), applied with
+  $C_* = C_{\mathrm{BF}}$ and $\varepsilon = 1$, give $\le 1 \le \delta^{-\frac{1}{4}}$.
 \end{enumerate}
 Summing the four bounds gives $\E_*[e^{W_\delta}] \le (C_{\mathrm{int}} + 3)\delta^{-\frac{1}{4}}$,
 which is~\eqref{eq:thm2-cont} for $\E_* = \E$. For $\E_* = \E_0$, multiplying
 by $N(T, 2T) \le T L_T$ (from the Riemann--von Mangoldt upper bound) gives
 \eqref{eq:thm2-disc}, and multiplying~\eqref{eq:thm2-disc} by $\delta > 0$
-gives~\eqref{eq:thm2-jhor}.
+yields the weighted bound $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \le C_1 T L_T \delta^{\frac{3}{4}}$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:subcritical}]
@@ -1906,17 +1735,15 @@ Finally, for Region~3, the exact identity
 $(\frac{1}{2} - k) - \frac{1}{4} = (k - \frac{1}{2})^2 - k^2$ together with
 $0 < \delta \le \frac{1}{2} < 1$ gives
 $\delta^{\frac{1}{2} - k}\delta^{-\frac{1}{4}} = \delta^{(k - \frac{1}{2})^2}\delta^{-k^2} \le \delta^{-k^2}$.
-Combining Regions~1--3 with Theorem~\ref{thm:micro-window}(1) yields
-\[
-  I_{-k}(\delta, T)
-  \le \bigl(1 + C_2 e^{2k} G + C_1\bigr)\,\delta^{-k^2},
-\]
-proving~\eqref{eq:cor4-cont}. For the discrete average, multiplying by
-$N(T, 2T) \le T L_T$ and applying Theorem~\ref{thm:micro-window}(2) to Region~3
-yields~\eqref{eq:cor4-disc} with the same explicit form
-$C_3(c, k) = 1 + C_2(c, \frac{k}{2}) e^{2k} G + C_1(c)$, and multiplying
-\eqref{eq:cor4-disc} by $\delta^{2k} > 0$ yields~\eqref{eq:cor4-jhor}. At
-$\delta = c L_T^{-1}$, the exponent satisfies $1 - (2k - k^2) = (k - 1)^2$.
+Combining Regions~1--3 with Theorem~\ref{thm:micro-window}(2) and
+$N(T, 2T) \le T L_T$ yields~\eqref{eq:cor4-disc} with explicit constant
+$C_3(c, k) = 1 + C_2(c, \frac{k}{2}) e^{2k} G + C_1(c)$; multiplying
+\eqref{eq:cor4-disc} by $\delta^{2k} > 0$ gives
+$J_{-k}^{\mathrm{hor}}(T; \delta) \le C_3 T L_T \delta^{2k - k^2}$ (scaling as
+$T L_T^{(k - 1)^2}$ at $\delta = c L_T^{-1}$). The identical calculation with
+$\E_* = \E$ and Theorem~\ref{thm:micro-window}(1) yields the continuous recovery
+$I_{-k}(\delta, T) \le C_3(c, k)\,\delta^{-k^2}$ noted in the remark after
+Corollary~\ref{cor:subcritical}.
 \end{proof}
 
 \section{Formal Verification Architecture and Numerical Cross-Checks}\label{sec:verification}
@@ -1926,77 +1753,82 @@ been formally verified end-to-end in Lean~4 (\code{leanprover/lean4:v4.36.0})
 directly from standard Mathlib definitions, with zero \code{sorry} in proof
 modules and standard axioms only (\code{propext}, \code{Classical.choice},
 \code{Quot.sound}). No computer-discovered sum-of-squares, semidefinite-programming,
-or floating-point certificates appear in any proof: every explicit constant
-($C_{\mathrm{MV}} = 26$, $B = 60$, $7 - 8\log 8$, $60 / (4.04 e) > 5$) is
-proved purely symbolically in Lean~4.
+or floating-point certificates appear in any proof.
 
 The repository \url{https://github.com/syz51/rh-critical-khalf-micro-window-mvt}
 (Zenodo Concept DOI
 \href{https://doi.org/10.5281/zenodo.24990953}{\texttt{10.5281/zenodo.24990953}})
 organizes the 266-module transitive Lean~4 formalization into four disjoint
 proof-free specification and solution shards checked by \code{lake comparator},
-a raw-Mathlib five-minute referee showcase (\code{lean/Headline.lean}), and the
-supporting large-shift / auxiliary-barrier module
-(\path{lean/MicroWindow/LargeLambda/Main.lean}, verifying
-Proposition~\ref{prop:bfh-aux-large} as a direct dependency of Shard~4):
+a raw-Mathlib five-minute referee showcase (\code{lean/Headline.lean}), and
+formalized-for-completeness library modules for known literature prerequisites:
 \begin{itemize}
-  \item \textbf{Shard~1} (\path{lean/StatementRationalMVT.lean}, 6 theorems):
-  Lemma~\ref{lem:rat-gap}, Theorem~\ref{thm:rational-mvt}(1)--(3), and
-  Corollaries~\ref{cor:rat-lg-rvm}--\ref{cor:rat-lg-E0}.
-  \item \textbf{Shard~2} (\path{lean/StatementLocalizationSeams.lean}, 7 theorems):
-  Lemmas~\ref{lem:bernstein}, \ref{lem:lg-slack}, \ref{lem:moment-exp},
-  \ref{lem:multiscale-hc} and Propositions~\ref{prop:localized-mvt},
+  \item \textbf{Shard~1} (\path{lean/StatementRationalMVT.lean}, 1 result / 1 declaration):
+  Proposition~\ref{prop:rational-lg}.
+  \item \textbf{Shard~2} (\path{lean/StatementLocalizationSeams.lean}, 4 results / 4 declarations):
+  Lemma~\ref{lem:bernstein} and Propositions~\ref{prop:localized-mvt},
   \ref{prop:seam-a}, \ref{prop:seam-b}.
-  \item \textbf{Shard~3} (\path{lean/StatementSeamC.lean}, 6 theorems):
-  Lemma~\ref{lem:seam-c-alg} and Propositions~\ref{prop:seam-c},
-  \ref{prop:bf-littlewood}, \ref{prop:bfh-lem71}.
-  \item \textbf{Shard~4} (\path{lean/StatementMain.lean}, 9 theorems):
-  Theorem~\ref{thm:micro-window}(1)--(3), Corollary~\ref{cor:endpoint}
-  (continuous and discrete), Corollary~\ref{cor:subcritical}(1)--(3), and
-  Lemma~\ref{lem:range2-alg}.
+  \item \textbf{Shard~3} (\path{lean/StatementSeamC.lean}, 2 results / 3 declarations):
+  Proposition~\ref{prop:seam-c} ($\PP, \PP_0$) and Proposition~\ref{prop:bfh-lem71}
+  ($\PP_0$ extension of~\cite[Lemma~7.1]{BuiFloreaHeycock2026}).
+  \item \textbf{Shard~4} (\path{lean/StatementMain.lean}, 3 main results / 5 declarations):
+  Theorem~\ref{thm:micro-window}(1)--(2), Corollary~\ref{cor:endpoint}
+  ($\PP, \PP_0$), and Corollary~\ref{cor:subcritical} ($\mathcal{M}_{-k}^{\mathrm{hor}}$).
 \end{itemize}
+Thus the four comparator shards cover \textbf{10 distinct new or extended
+analytic results} (3 main results and 7 technical results, packaged as 13
+comparator-checked Lean declarations because continuous and discrete statements
+are exported separately where applicable). Known literature prerequisites
+formalized from Mathlib for completeness---Lemma~\ref{lem:bf-littlewood}
+(\cite[Lemma~2.2]{BuiFlorea2024}), the continuous half of~\cite[Lemma~7.1]{BuiFloreaHeycock2026},
+and Proposition~\ref{prop:bfh-aux-large} (\path{lean/MicroWindow/LargeLambda/Main.lean})---are
+replayed as transitive dependencies of Shards~1--4, while the standalone
+continuous subcritical recovery of~\cite[Theorem~1.1]{BuiFloreaHeycock2026}
+(\path{lean/MicroWindow/Main/SubcriticalMoments.lean}) is compiled under
+\code{lake build --wfail}, replayed by \code{leanchecker}/\code{leanchecker-paranoid},
+and axiom-audited in \path{lean/VerifyAxioms.lean}; all are indexed separately
+in Table~B of \path{lean/INDEX.md}.
+
 In continuous integration (\path{.github/workflows/verify.yml}, path-filtered to
 \path{lean/**}, paired with \path{.github/workflows/verify-paper-flint.yml} for
-FLINT and Tectonic builds), all 28 comparator-checked theorems, their transitive
-dependencies (including Proposition~\ref{prop:bfh-aux-large}), and the 4
-raw-Mathlib headline theorems in \path{lean/Headline.lean} are verified across
-five independent Lean~4 kernels in three programming languages: (1)~the official
+FLINT and Tectonic builds), all 13 comparator-checked declarations, their
+transitive dependencies, and the 4 raw-Mathlib showcase declarations in
+\path{lean/Headline.lean} (Theorem~\ref{thm:micro-window},
+Corollaries~\ref{cor:endpoint}--\ref{cor:subcritical}, and Proposition~\ref{prop:rational-lg})
+are verified across five independent Lean~4 kernels in three programming languages: (1)~the official
 C++ Lean kernel (\code{lake build --wfail}, \code{leanchecker},
 \code{leanchecker-paranoid}, and \code{bwrap}-sandboxed \code{lake comparator});
 (2)~the Rust external checker \code{nanoda_bin}; (3)~the Aeneas-verified Rust
 checker \code{con-ron --verified}; (4)~the Lean FRO verified checker
 \code{con-leche --verified}; and (5)~the pure-Lean kernel
-\code{lean4lean --fresh}. A complete 1-to-1 theorem map and a full statement
-representation audit (confirming zero avoidable weakenings) appear in
-\path{lean/INDEX.md} and \path{lean/DEPARTURES.md}.
+\code{lean4lean --fresh}. A two-table verification index (separating new/extended
+results from known literature prerequisites) and a full statement representation
+audit (confirming zero avoidable weakenings) appear in \path{lean/INDEX.md} and
+\path{lean/DEPARTURES.md}.
 
 As an independent numerical sanity check outside the logical trusted computing
 base, the script \code{scripts/verify_flint.py} runs pure 65- and 95-digit
-FLINT/Arb ball arithmetic and exact rational checks across every quantitative
-constant in Sections~2--5 (including a 95-digit Chebyshev degree-48 midpoint
-Bernstein benchmark and the subcritical Gaussian sum constant
-$(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$); Table~\ref{tab:flint} lists the
-certified enclosures.
+FLINT/Arb ball arithmetic across three non-trivial quantitative benchmarks from
+Sections~3--5: a degree-48 Chebyshev bump midpoint Bernstein test, an exact
+10-prime ($p \le 29$, $N = 6$) Steinhaus orthogonal $L^2$ MGF dynamic program,
+and the Corollary~\ref{cor:subcritical} unit-step and half-shift integer
+Gaussian sums against $(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$;
+Table~\ref{tab:flint} lists the certified enclosures.
 
 \begin{table}[htbp]
 \centering
-\caption{Independent 65- and 95-digit FLINT/Arb numerical cross-checks by
+\caption{Independent 65- and 95-digit FLINT/Arb numerical benchmarks by
 \code{scripts/verify_flint.py} (cross-precision agreement $< 10^{-60}$).}
 \label{tab:flint}
 \scriptsize
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Check & Quantity Verified & 95-Digit FLINT/Arb Value \\
+Benchmark & Quantity Verified & 95-Digit FLINT/Arb Value \\
 \midrule
-Rational MV gap ($30, 12$) & $\min_{r_1 \neq r_2} X_1 X_2 \lvert\log(r_2/r_1)\rvert$ (225 rats.) & $1.3067164982\ldots > 1$ ($25/12, 23/11$) \\
-Rational LG slack & $-2 + \frac{1}{2} + \frac{3}{4}$ at $a_\ell = 1 - 2\delta_\ell - 5 L_2/L_T$ & Exact $-\frac{3}{4}$ \\
 Bernstein deg-48 bump & $\max\lvert P'\rvert$ vs.\ midpoint Bernstein (401-pt.\ grid) & Int.\ $1.3263 \le 9.4395$; Ext.\ $0.0469 \le 3.3309$ \\
-Multi-scale $h_8, h_6$ min. & $7 - 8\log 8$ and $5 - 6\log 6$ & $-9.6355323334\ldots$, $-5.7505568153\ldots$ \\
-Case~A slope ($B = 60$) & $60 / (4.04\,e)$ & $5.4635560570\ldots > 5$ \\
-Case~B Taylor ($V = 1$) & $\frac{8}{7}(e/8)^{2V} / (\frac{1}{2} e^{-V/4})$ & $0.3388477084\ldots < 1$ \\
-10-prime $N=6$ MGF & $\E_r[\lvert E_6(\frac{1}{2} P)\rvert^2] / e^{\frac{1}{4}\sigma_P^2}$ & $0.9933558369\ldots < 1$ \\
-Subcritical Cor.~\ref{cor:subcritical} & $(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$; slack $(k-\frac{1}{2})^2$; $1-(2k-k^2)$ & $2.9735762596\ldots$; exact $(k-1)^2$ \\
+10-prime $N=6$ MGF DP & $\E_r[\lvert E_6(\frac{1}{2} \widehat{P})\rvert^2] / e^{\frac{1}{4}\sigma_P^2}$ (exact DP, $p \le 29$) & $0.9933558369\ldots < 1$ \\
+Cor.~\ref{cor:subcritical} Gaussian sums & Unit-step / half-shift sums vs.\ $(\log 2)^{-\frac{1}{2}} + \sqrt{\pi}$ & $1.1990,\, 1.7687 < 2.9735762596\ldots$ \\
 \bottomrule
 \end{tabular}
 \end{table}
