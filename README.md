@@ -1,8 +1,8 @@
 # Critical $k = 1/2$ Negative Moments and Endpoint Large Deviations of $\zeta(s)$ Down to the Zero-Spacing Scale Under the Riemann Hypothesis
 
-[![Verify (5 Kernels · 3 Languages)](https://github.com/syz51/rh-critical-khalf-micro-window-mvt/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/rh-critical-khalf-micro-window-mvt/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990953.svg)](https://doi.org/10.5281/zenodo.24990953) [![License: MIT / CC-BY-4.0 / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0%20%2F%20Apache--2.0-blue.svg)](LICENSE)
+[![Verify (5 Kernels · 3 Languages)](https://github.com/syz51/rh-critical-khalf-micro-window-mvt/actions/workflows/verify.yml/badge.svg)](https://github.com/syz51/rh-critical-khalf-micro-window-mvt/actions/workflows/verify.yml) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24990953.svg)](https://doi.org/10.5281/zenodo.24990953) [![Palomar Registry](https://img.shields.io/badge/Palomar-PALOMAR--2026--12--09--000044-2ea44f.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1) [![License: MIT / CC-BY-4.0 / Apache-2.0](https://img.shields.io/badge/License-MIT%20%2F%20CC--BY--4.0%20%2F%20Apache--2.0-blue.svg)](LICENSE)
 
-**Preprint PDF:** [`paper/rh-critical-khalf-micro-window-mvt.pdf`](paper/rh-critical-khalf-micro-window-mvt.pdf) (23 pages) · **Zenodo Preprint:** [`10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · **Author:** Yizhe Sun ([ORCID 0009-0005-6505-5461](https://orcid.org/0009-0005-6505-5461))
+**Preprint PDF:** [`paper/rh-critical-khalf-micro-window-mvt.pdf`](paper/rh-critical-khalf-micro-window-mvt.pdf) (23 pages) · **Zenodo Preprint:** [`10.5281/zenodo.24990953`](https://doi.org/10.5281/zenodo.24990953) · **Palomar Registry:** [`PALOMAR-2026-12-09-000044`](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-09-000044&version=1) ([`syz51/rh-critical-khalf-micro-window-mvt-palomar`](https://github.com/syz51/rh-critical-khalf-micro-window-mvt-palomar)) · **Author:** Yizhe Sun ([ORCID 0009-0005-6505-5461](https://orcid.org/0009-0005-6505-5461))
 
 ---
 
