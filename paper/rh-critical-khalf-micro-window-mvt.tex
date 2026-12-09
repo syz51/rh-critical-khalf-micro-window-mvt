@@ -279,6 +279,25 @@ and $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; c L_T^{-1}) \ll_c T L_T^{\frac{1}{4}}$
 with no well-spacedness or simplicity assumptions on the zeros.
 \end{theorem}
 
+\begin{remark}[Concurrent independent work]
+During the final preparation of this manuscript, we learned of the concurrent
+independent preprint and Lean~4 formalization of Luo, Zhang, Song, and
+collaborators~\cite{LuoZhangSong2026} (December~2026), whose Theorem~1.1 also
+establishes the continuous critical-endpoint estimate
+$I_{-\frac{1}{2}}(\delta, T) \asymp_c \delta^{-\frac{1}{4}}$ down to
+$\delta \ge c L_T^{-1}$ under RH (via a halving-schedule stopping tree weighted
+by truncated short-prime exponential Taylor polynomials, alongside Dirichlet
+$L$-function extensions and Mertens/Liouville bounds). Our proof
+of~\eqref{eq:thm2-cont} via rational Dirichlet polynomial mean value theorems
+is completely independent; moreover, Theorem~\ref{thm:rational-mvt}
+(unconditional Rational Montgomery--Vaughan and RH Rational Landau--Gonek mean
+value theorems), the discrete multiplicity-weighted horizontal zero
+moments~\eqref{eq:thm2-disc}--\eqref{eq:thm2-jhor} without simplicity or
+zero-spacing hypotheses, and the closed $\kappa = \frac{1}{2}$ Gaussian
+large-deviation endpoint Corollary~\ref{cor:endpoint} (for both continuous and
+discrete zero averages) do not appear in~\cite{LuoZhangSong2026}.
+\end{remark}
+
 Our third headline result closes the critical endpoint $\kappa = \frac{1}{2}$
 of~\cite[Theorem~1.7]{BuiFloreaHeycock2026} for both continuous and discrete
 zero averages, with a height threshold $T_2(c)$ strictly independent of
@@ -308,7 +327,9 @@ conditional estimates.
 $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$, and
 $\PP_*(W_\delta > V)$ in the micro-window $c L_T^{-1} \le \delta \le \frac{1}{2}$,
 where $L_T = \log T$, $L_k = \log_k T$, $L_\delta = \log(1/\delta)$, and
-$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$.}
+$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$.
+See the remark following Theorem~\ref{thm:micro-window} regarding the
+concurrent independent continuous bound~\cite{LuoZhangSong2026}.}
 \label{tab:comparison}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -1758,6 +1779,8 @@ proved purely symbolically in Lean~4.
 
 The standalone repository
 \url{https://github.com/syz51/rh-critical-khalf-micro-window-mvt}
+(Zenodo Concept DOI
+\href{https://doi.org/10.5281/zenodo.24990953}{\texttt{10.5281/zenodo.24990953}})
 organizes the 265-module transitive Lean~4 formalization into four disjoint
 proof-free specification and solution shards checked by \code{lake comparator},
 a raw-Mathlib five-minute referee showcase (\code{lean/Headline.lean}), and the

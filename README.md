@@ -22,6 +22,8 @@ Assuming the **Riemann Hypothesis (RH) alone**—with no zero-spacing or simplic
 
 Every numbered theorem, corollary, proposition, and lemma is formally verified end-to-end in Lean 4 (`v4.36.0`) directly from Mathlib with zero `sorry` in proof modules, zero custom axioms, and `Bucket B = 0`, independently checked across **five Lean 4 kernels in three programming languages** (`leanchecker`/`leanchecker-paranoid`/`lake comparator`, `nanoda_bin`, `con-ron --verified`, `con-leche --verified`, and `lean4lean --fresh`).
 
+*Note on concurrent independent work:* Luo, Zhang, Song, and collaborators ([`Visio-Vanitas/neg-moments-grh`](https://github.com/Visio-Vanitas/neg-moments-grh), December 2026) concurrently and independently proved and Lean-formalized the continuous critical-endpoint estimate $`I_{-1/2}(\delta, T) \asymp_c \delta^{-1/4}`$ via a halving-schedule stopping tree; our Rational MV/LG MVT proof is independent, and Theorem 1.1, the discrete horizontal zero moments in Theorem 1.2(2)–(3), and Corollary 1.3 are unique to this paper.
+
 ## Repository Layout
 
 | Path | Description |
@@ -32,7 +34,7 @@ Every numbered theorem, corollary, proposition, and lemma is formally verified e
 | [`lean/DEPARTURES.md`](lean/DEPARTURES.md) | Full statement representation audit (`Bucket B = 0`) |
 | [`lean/README.md`](lean/README.md) | Four-shard comparator layout, local build steps, and 5-kernel verification details |
 | [`scripts/verify_flint.py`](scripts/verify_flint.py) | Independent 65- and 95-digit FLINT/Arb numerical cross-check suite (Table 2) |
-| [`REFERENCES.md`](REFERENCES.md) | Primary-source verification ledger for all 17 bibliography entries |
+| [`REFERENCES.md`](REFERENCES.md) | Primary-source verification ledger for all 18 bibliography entries |
 | [`LICENSE`](LICENSE) / [`lean/NOTICE`](lean/NOTICE) | Dual licensing (MIT code, CC-BY-4.0 paper/docs, Apache-2.0 Lean formalization & upstream credits) |
 
 ## Quick Verification

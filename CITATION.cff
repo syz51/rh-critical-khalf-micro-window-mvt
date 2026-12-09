@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0005-6505-5461"
     email: "syzroy@gmail.com"
 date-released: "2026-12-09"
-version: "1.0.0"
+version: "1.0.1"
 doi: "10.5281/zenodo.24990953"
 repository-code: "https://github.com/syz51/rh-critical-khalf-micro-window-mvt"
 license: MIT
