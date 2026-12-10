@@ -4,7 +4,7 @@ Every numbered theorem, corollary, proposition, and lemma in [`paper/rh-critical
 
 ## Five-Minute Referee Showcase ([`Headline.lean`](Headline.lean))
 
-Four raw-Mathlib declarations (stating the paper's three main results and the RH Rational Landau–Gonek mean value engine directly in `RiemannHypothesis`, `riemannZeta`, `MeasureTheory.integral`, `MeasureTheory.volume`, `Finset.sum`, `Nat.Coprime`, `ArithmeticFunction.vonMangoldt`, `Real.log`, `Real.exp`), paired with a concrete instantiation witness that exercises all `RiemannHypothesis`-conditional conclusions at explicit parameters without discarding them.
+Four raw-Mathlib declarations (stating the paper's three main results and the RH Rational Landau–Gonek mean value engine directly in `RiemannHypothesis`, `riemannZeta`, `analyticOrderAt`, `MeasureTheory.integral`, `MeasureTheory.volume`, `Finset.sum`, `finsum` (`∑ᶠ`), `Nat.Coprime`, `ArithmeticFunction.vonMangoldt`, `IsPrimePow`, `Real.log`, `Real.exp` with zero custom wrappers), paired with a concrete instantiation witness that exercises all `RiemannHypothesis`-conditional conclusions at explicit parameters without discarding them.
 
 | Paper Result | Showcase Declaration | File |
 |---|---|---|

@@ -41,7 +41,7 @@
 
 \author{Yizhe Sun}
 \email{syzroy@gmail.com}
-\date{December 9, 2026}
+\date{December 10, 2026}
 
 \makeatletter
 \g@addto@macro\@setauthors{%
@@ -58,26 +58,31 @@
 
 \begin{abstract}
 Assuming the Riemann Hypothesis (RH) alone---with no zero-spacing or simplicity
-hypotheses---we prove sharp upper bounds for the critical $k = \frac{1}{2}$
-continuous and discrete horizontal negative moments of
-$\zeta(\frac{1}{2} + \delta + it)$ across $c(\log T)^{-1} \le \delta \le \frac{1}{2}$
-for every fixed $c > 0$.
+hypotheses---we prove the sharp upper bound for the critical $k = \frac{1}{2}$
+continuous negative moment
+$I_{-k}(\delta, T) := \frac{1}{T}\int_T^{2T}\lvert\zeta(\frac{1}{2}+\delta+it)\rvert^{-2k}\dd t$
+and the corresponding bound for the multiplicity-weighted discrete horizontal
+moment
+$\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta) := \sum_{T<\gamma\le 2T} m(\rho)\lvert\zeta(\frac{1}{2}+\delta+i\gamma)\rvert^{-2k}$
+(with $J_{-k}^{\mathrm{hor}}(T; \delta) := \delta^{2k}\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta)$)
+across $c(\log T)^{-1} \le \delta \le \frac{1}{2}$ ($c > 0$).
 Uniformly for $T \ge T_1(c)$ and $c(\log T)^{-1} \le \delta \le \frac{1}{2}$,
-we prove $I_{-\frac{1}{2}}(\delta, T) \ll_c \delta^{-\frac{1}{4}}$ (matching
-Gonek's RH lower bound) and
+$I_{-\frac{1}{2}}(\delta, T) \ll_c \delta^{-\frac{1}{4}}$ (matching Gonek's RH
+lower bound) and
 $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{-\frac{1}{4}}$
 (so $J_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta) \ll_c T(\log T)\delta^{\frac{3}{4}}$).
-We also close the critical endpoint $\kappa = \frac{1}{2}$ of the
-Bui--Florea--Heycock Gaussian large-deviation upper bound for
-$W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$ on
+Setting $L_\delta := \log(1/\delta)$ and
+$W_\delta(t) := -\log\lvert\zeta(\frac{1}{2}+\delta+it)\rvert$, we also close
+the critical endpoint $\kappa = \frac{1}{2}$ of the Bui--Florea--Heycock
+Gaussian large-deviation upper bound on
 $[\kappa_0 L_\delta, \frac{1}{2} L_\delta]$ for both continuous and discrete
 zero averages, with $T_2(c)$ independent of $\kappa_0 \in (0, \frac{1}{2})$.
 As a corollary for all $0 < k < \frac{1}{2}$ (with $T_3(c)$ independent of $k$),
-we deduce the new multiplicity-weighted discrete horizontal bound
+we deduce the new discrete horizontal bound
 $\mathcal{M}_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{-k^2}$
-(hence $J_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{2k - k^2}$),
-while recovering the continuous bound $I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$
-of Bui--Florea--Heycock with $T_3(c)$ independent of $k$.
+(hence $J_{-k}^{\mathrm{hor}}(T; \delta) \ll_{c,k} T(\log T)\delta^{2k-k^2}$),
+while recovering Bui--Florea--Heycock's continuous bound
+$I_{-k}(\delta, T) \ll_{c,k} \delta^{-k^2}$ with $T_3(c)$ independent of $k$.
 The proof extends the RH Landau--Gonek mean value theorem to reduced rational
 Dirichlet polynomials and combines it with a Bernstein-derivative localized
 moment-tilt method and a fixed-cutoff holomorphic Taylor tilt. Every numbered
@@ -239,8 +244,8 @@ with no well-spacedness or simplicity assumptions on the zeros.
 
 \begin{remark}[Concurrent independent work]
 During the final preparation of this manuscript, we learned of the concurrent
-independent preprint and Lean~4 formalization of Luo, Zhang, Song, and
-collaborators~\cite{LuoZhangSong2026} (December~2026), whose Theorem~1.1 also
+independent preprint and Lean~4 formalization of Luo, Zhang, Qu, Song, and
+collaborators~\cite{LuoZhangQuSong2026} (December~2026), whose Theorem~1.1 also
 establishes the continuous critical-endpoint estimate
 $I_{-\frac{1}{2}}(\delta, T) \asymp_c \delta^{-\frac{1}{4}}$ down to
 $\delta \ge c L_T^{-1}$ under RH (via a halving-schedule stopping tree weighted
@@ -252,7 +257,7 @@ moment~\eqref{eq:thm2-disc} without simplicity or zero-spacing hypotheses, the
 closed $\kappa = \frac{1}{2}$ Gaussian large-deviation endpoint
 Corollary~\ref{cor:endpoint} (for both continuous and discrete zero averages),
 and the RH Rational Landau--Gonek mean value theorem
-Proposition~\ref{prop:rational-lg} do not appear in~\cite{LuoZhangSong2026}.
+Proposition~\ref{prop:rational-lg} do not appear in~\cite{LuoZhangQuSong2026}.
 \end{remark}
 
 Our first corollary closes the critical endpoint $\kappa = \frac{1}{2}$
@@ -324,17 +329,18 @@ and $\PP_*(W_\delta > V)$ on $c L_T^{-1} \le \delta \le \frac{1}{2}$,
 with $L_T = \log T$, $L_k = \log_k T$, $L_\delta = \log(1/\delta)$,
 and $W_\delta(t) = -\log\lvert\zeta(\frac{1}{2} + \delta + it)\rvert$.
 See the remarks after Theorem~\ref{thm:micro-window} and
-Corollary~\ref{cor:subcritical} regarding~\cite{LuoZhangSong2026}
+Corollary~\ref{cor:subcritical} regarding~\cite{LuoZhangQuSong2026}
 and~\cite{BuiFloreaHeycock2026}.}
 \label{tab:comparison}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
+\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}llll@{}}
 \toprule
 Observable & Shift / Level Regime & Previous RH Bound & Present Work (RH only) \\
 \midrule
 $I_{-\frac{1}{2}}(\delta, T)$ & $\delta \ge C L_2^{8+\varepsilon} L_T^{-1}$ & $\ll \delta^{-\frac{1}{4}}$ \cite{BuiFlorea2024} & $\ll_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
-$I_{-\frac{1}{2}}(\delta, T)$ & $c L_T^{-1} \le \delta \ll L_2^{8+\varepsilon} L_T^{-1}$ & $\exp\bigl(C L_2 (L_3/L_4)^2\bigr)$ \cite{BuiFloreaHeycock2026} & $\asymp_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}, sharp) \\
+$I_{-\frac{1}{2}}(\delta, T)$ & $L_T^{-1} \ll \delta = o(L_2^{8+\varepsilon} L_T^{-1})$ & $\exp\bigl((4+\varepsilon) L_T L_3 / L_2\bigr)$ \cite{BuiFlorea2024} & $\asymp_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}, sharp) \\
+$I_{-\frac{1}{2}}(\delta, T)$ & $c L_T^{-1} \le \delta \ll L_T^{-1}$ & $\exp\bigl(C L_2 (L_3/L_4)^2\bigr)$ \cite{BuiFloreaHeycock2026} & $\asymp_c \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}, sharp) \\
 $\mathcal{M}_{-\frac{1}{2}}^{\mathrm{hor}}(T; \delta)$ & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_c T L_T \delta^{-\frac{1}{4}}$ (Thm.~\ref{thm:micro-window}) \\
 $I_{-k}(\delta, T)$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$ & $\ll_k \delta^{-k^2}$ \cite{BuiFloreaHeycock2026} & Recovered ($T_3(c)$ indep.\ of $k$, Rem.) \\
 $\mathcal{M}_{-k}^{\mathrm{hor}},\, J_{-k}^{\mathrm{hor}}$ ($0 < k < \frac{1}{2}$) & $c L_T^{-1} \le \delta \le \frac{1}{2}$, all zeros & Not previously bounded & $\ll_{c,k} T L_T \delta^{-k^2}$, $T L_T \delta^{2k-k^2}$ (Cor.~\ref{cor:subcritical}) \\
@@ -719,7 +725,7 @@ together with $c_\ell := \beta_\ell^{-1/90}$ and
 $z_\ell := \log(1/\beta_\ell) = 90\log c_\ell$. For $1 \le \ell \le K$ and any
 cutoff $x \ge T_\ell$, define the truncated prime and prime-square sum
 $S_\ell^{(x)}(t)$ by restricting the sums in $S(x; t)$ to primes $p \le T_\ell$
-(and prime squares $p^2 \le T_\ell^2$), write $S_\ell^{(j)}(t) := S_\ell^{(T_j)}(t)$
+(and prime squares $p^2 \le \min(T_\ell^2, x)$), write $S_\ell^{(j)}(t) := S_\ell^{(T_j)}(t)$
 for $1 \le \ell \le j \le K$, and set $\sigma_{\ell,j}^2 := \Var_r(\widehat{S}_\ell^{(j)})$.
 For $V \in (0, B L_2]$, define the multi-scale barriers
 \[
@@ -758,14 +764,16 @@ multi-scale prime-block variance forces the dynamic cutoff $x := T^{J/W}$
 Concretely, for any $\Delta \ge 10$ and $R \ge 1$, let $D_{\Delta, R}(z)$ be
 the Gaussian-smoothed Fourier indicator polynomial obtained by convolving
 $\mathbf{1}_{[-h, \Delta^{-1}+h]}$ ($h := \frac{1}{2}\Delta^{-4}$) with the
-Gaussian $\phi_\sigma$ ($\sigma := \Delta^{-6}$), truncating the Fourier
-integral to $\lvert\xi\rvert \le 2\pi\Delta^8$, and expanding its Taylor series
+Gaussian $\phi_\sigma$ ($\sigma := \frac{1}{4}\Delta^{-5}$), multiplying by the
+normalization factor $c_0 := 1 + e^{-\Delta^2/2}$, truncating the Fourier
+integral to $\lvert\xi\rvert \le 8\Delta^6$, and expanding its Taylor series
 to degree $d := \lfloor 200 R \Delta^8 \rfloor \le 200 R \Delta^{12}$, and put
 $P_{\Delta, R}(z) := D_{\Delta, R}(z)^2$. Directly from this Fourier--Taylor
-definition, for all $\Delta \ge 10$ and $R \ge 1$:
+definition (using $8\Delta^6 \le 2\pi\Delta^8$ for $\Delta \ge 10$), for all
+$\Delta \ge 10$ and $R \ge 1$:
 \begin{itemize}
-  \item $P_{\Delta, R}(y) \ge \frac{1}{2}$ on $[0, \Delta^{-1}]$,
-  $0 \le P_{\Delta, R}(y) \le 2$ on $[-2R, 2R]$, and
+  \item $P_{\Delta, R}(y) \ge 1$ on $[0, \Delta^{-1}]$,
+  $0 \le P_{\Delta, R}(y) \le 1 + 5 e^{-\Delta^2/2} \le 2$ on $[-2R, 2R]$, and
   $P_{\Delta, R}(y) \le e^{-\Delta^2}$ on
   $[-2R, 2R] \setminus [-\Delta^{-4}, \Delta^{-1} + \Delta^{-4}]$;
   \item the Taylor coefficients satisfy
@@ -1001,7 +1009,14 @@ $w_\lambda(u) = e^{-\lambda u} + O(u\log(1 + \lambda^{-1}))$ uniformly for
 $\lambda > 0$ and $u \in (0, 1]$, writing $\lambda_x := \delta\log x$ and
 $\lambda_j := \delta\log T_j$, we have
 $\lvert w_{\lambda_x}(\frac{\log p}{\log x}) - w_{\lambda_j}(\frac{\log p}{\log T_j})\rvert \ll \frac{\log p}{\log x}\log(1 + \lambda_x^{-1}) + \frac{\log p}{\log T_j}\log(1 + \lambda_j^{-1})$
-for every $p \le T_\ell$; since
+for every $p \le T_\ell$ (and analogously for prime squares with $p^2 \le T_j$).
+For the remaining prime squares with $\sqrt{T_j} < p \le T_\ell$ (which occur
+whenever $T_\ell^2 > T_j$, so $p^2 > T_j$ and $c_j(p^2) = 0$ while
+$p^2 \le T_\ell^2 < x$), we have $2\log p / \log T_\ell \ge 1$ and
+$\lvert b_\delta(p^2; x)\rvert \ll_c z_\ell$, whence
+$\lvert f(p^2)\rvert \ll_c z_\ell p^{-1-2\delta} \le z_\ell (\log p / \log T_\ell) p^{-\frac{1}{2}}$
+and $\sum_{\sqrt{T_j} < p \le T_\ell} \lvert f(p^2)\rvert^2 \ll_c z_\ell^2 \sum_{p > \sqrt{T_\ell}} p^{-2} = o(1)$.
+Since
 $\log(1 + \lambda_x^{-1}) + \log(1 + \lambda_j^{-1}) \ll_c z_\ell$, summing
 over $p \le T_\ell$ by Mertens' estimate gives
 \[

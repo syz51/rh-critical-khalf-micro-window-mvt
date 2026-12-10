@@ -8,7 +8,7 @@
 
 ## Main Results
 
-Assuming the **Riemann Hypothesis (RH) alone**—with no zero-spacing or simplicity hypotheses—this paper establishes sharp upper bounds for the critical $k = 1/2$ continuous and discrete horizontal negative moments of $\zeta(1/2 + \delta + it)$ across the entire shift range $c / \log T \le \delta \le 1/2$ for every fixed constant $c > 0$, closes the open critical endpoint $\kappa = 1/2$ of the Bui–Florea–Heycock (2026) Gaussian large-deviation upper bound, and deduces the full subcritical $0 < k < 1/2$ discrete horizontal negative-moment suite.
+Assuming the **Riemann Hypothesis (RH) alone**—with no zero-spacing or simplicity hypotheses—this paper establishes the sharp upper bound for the critical $k = 1/2$ continuous negative moment of $\zeta(1/2 + \delta + it)$ (matching Gonek's RH lower bound) and the corresponding multiplicity-weighted discrete horizontal bound across the entire shift range $c / \log T \le \delta \le 1/2$ for every fixed constant $c > 0$, closes the open critical endpoint $\kappa = 1/2$ of the Bui–Florea–Heycock (2026) Gaussian large-deviation upper bound, and deduces the full subcritical $0 < k < 1/2$ discrete horizontal negative-moment suite.
 
 1. **RH-Only Critical $k = 1/2$ Negative Moments Down to $\delta \ge c / \log T$ (Theorem 1.1):** For every $c > 0$, there exist $C_1(c) > 0$ and $T_1(c) \ge 100$ such that uniformly for all $T \ge T_1(c)$ and all $c / \log T \le \delta \le 1/2$:
    - Continuous moment: $(1/T)\int_T^{2T} \vert\zeta(1/2 + \delta + it)\vert^{-1}\,dt \le C_1\,\delta^{-1/4}$ (matching Gonek's RH lower bound).
@@ -20,7 +20,7 @@ The proof extends the RH Landau–Gonek mean value theorem of Gonek (1993) and B
 
 Every numbered theorem, corollary, proposition, and lemma is formally verified end-to-end in Lean 4 (`v4.36.0`) directly from Mathlib with zero `sorry` in proof modules, zero custom axioms, and `Bucket B = 0`, independently checked across **five Lean 4 kernels in three programming languages** (`leanchecker`/`leanchecker-paranoid`/`lake comparator`, `nanoda_bin`, `con-ron --verified`, `con-leche --verified`, and `lean4lean --fresh`).
 
-*Note on concurrent independent work:* Luo, Zhang, Song, and collaborators ([`Visio-Vanitas/neg-moments-grh`](https://github.com/Visio-Vanitas/neg-moments-grh), December 2026) concurrently and independently proved and Lean-formalized the continuous critical-endpoint estimate $`I_{-1/2}(\delta, T) \asymp_c \delta^{-1/4}`$ via a halving-schedule stopping tree; our rational-frequency localization proof is independent, and the discrete horizontal zero moments in Theorem 1.1(2) and Corollary 1.3, Corollary 1.2, and Proposition 2.1 are unique to this paper.
+*Note on concurrent independent work:* Luo, Zhang, Qu, Song, and collaborators ([`Visio-Vanitas/neg-moments-grh`](https://github.com/Visio-Vanitas/neg-moments-grh), December 2026) concurrently and independently proved and Lean-formalized the continuous critical-endpoint estimate $`I_{-1/2}(\delta, T) \asymp_c \delta^{-1/4}`$ via a halving-schedule stopping tree; our rational-frequency localization proof is independent, and the discrete horizontal zero moments in Theorem 1.1(2) and Corollary 1.3, Corollary 1.2, and Proposition 2.1 are unique to this paper.
 
 ## Repository Layout
 
