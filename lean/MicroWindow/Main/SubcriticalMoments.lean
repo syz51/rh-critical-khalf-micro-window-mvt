@@ -9,7 +9,7 @@ import Mathlib.Tactic
 /-!
 # Subcritical `0 < k < 1/2` Continuous & Discrete Horizontal Moments (`SubcriticalMoments`)
 
-100% pure-Mathlib (zero `sorry`, zero custom axioms) proof of **Corollary 1.4**:
+100% pure-Mathlib (zero `sorry`, zero custom axioms) proof of **Corollary 1.3** (plus continuous recovery):
 for every `c > 0`, there exists **`T_3(c) ≥ 100` strictly independent of `k`**, such that for
 every `k ∈ (0, 1/2)`, there exists `C_3(c, k) > 0` such that under `RiemannHypothesis`,
 uniformly for all `T ≥ T_3(c)` and all `c / log T ≤ δ ≤ 1/2`:
@@ -20,7 +20,7 @@ uniformly for all `T ≥ T_3(c)` and all `c / log T ≤ δ ≤ 1/2`:
 3. **Weighted discrete horizontal (Gonek/HLZ analogue):**
    `δ ^ (2 * k) * ∑_{T < γ ≤ 2T} m(ρ) * ‖ζ(1/2 + δ + i γ)‖ ^ (-(2 * k)) ≤ C_3 * T * log T * δ ^ (2 * k - k ^ 2)`
 
-Proved directly from Theorem 1.2 (`f141_theorem1_micro_window_{cont,disc}`), Corollary 1.3
+Proved directly from Theorem 1.1 (`f141_theorem1_micro_window_{cont,disc}`), Corollary 1.2
 (`f141_corollary2_endpoint_kappa_half_{cont,disc}`), and Riemann–von Mangoldt (`Ncount` bounds)
 via a 3-region pointwise decomposition and an elementary integer Gaussian sum bound
 `L_δ^{-1/2} ∑_m exp(-(V_m - k L_δ)^2 / L_δ) ≤ (log 2)^{-1/2} + √π`.
@@ -333,7 +333,7 @@ lemma subcritical_pointwise_three_region {k δ w : ℝ}
         exact Real.exp_le_exp.mpr (by nlinarith)
       linarith
 
-/-- Shared Region-2 bound for any tail probability `P : Set ℝ → ℝ` obeying Corollary 1.3 at `κ₀ = k / 2`. -/
+/-- Shared Region-2 bound for any tail probability `P : Set ℝ → ℝ` obeying Corollary 1.2 at `κ₀ = k / 2`. -/
 private lemma subcritical_region2_sum_le {k δ C_2 : ℝ} (hk_lt : k < 1 / 2)
     (hδ_pos : 0 < δ) (hδ_ub : δ ≤ 1 / 2) (hC2 : 0 < C_2)
     (P : Set ℝ → ℝ)
@@ -438,9 +438,9 @@ private lemma setIntegral_finset_sum_aux {ι : Type*} (s : Finset ι) {S : Set �
       (integrableOn_finset_sum_aux s f fun i hi => hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
-/-! ## 3. Corollary 1.4 — Subcritical `0 < k < 1/2` Continuous & Discrete Horizontal Moments -/
+/-! ## 3. Corollary 1.3 & Continuous Recovery — Subcritical `0 < k < 1/2` Continuous & Discrete Horizontal Moments -/
 
-/-- **Corollary 1.4(1) (Subcritical `0 < k < 1/2` Continuous Negative Moment):**
+/-- **Remark after Corollary 1.3 (Subcritical `0 < k < 1/2` Continuous Negative Moment, recovering BFH 2026 Thm. 1.1 with `k`-independent `T_3(c)`):**
 Under `RiemannHypothesis`, for every `c > 0`, there exists **`T_3(c) ≥ 100` strictly independent
 of `k`**, such that for every `k ∈ (0, 1/2)`, there exists `C_3(c, k) > 0` such that uniformly
 for all `T ≥ T_3` and all `c / log T ≤ δ ≤ 1/2`:
@@ -548,7 +548,7 @@ theorem f141_corollary4_subcritical_cont {c : ℝ} (hc : 0 < c) :
     show δ ^ (-(k ^ 2)) + C_2 * Real.exp (2 * k) * G * δ ^ (-(k ^ 2)) + C_1 * δ ^ (-(k ^ 2)) =
       C_3 * δ ^ (-(k ^ 2)) by dsimp only [C_3]; ring]
 
-/-- **Corollary 1.4(2) (Subcritical `0 < k < 1/2` Discrete Horizontal Negative Moment):**
+/-- **Corollary 1.3 (Subcritical `0 < k < 1/2` Discrete Horizontal Negative Moment):**
 Under `RiemannHypothesis` alone (multiplicity-weighted, zero simplicity or spacing hypotheses),
 for every `c > 0`, there exists **`T_3(c) ≥ 100` strictly independent of `k`**, such that for
 every `k ∈ (0, 1/2)`, there exists `C_3(c, k) > 0` such that uniformly for all `T ≥ T_3` and all
@@ -651,7 +651,7 @@ theorem f141_corollary4_subcritical_disc {c : ℝ} (hc : 0 < c) :
     show T * Real.log T * δ ^ (-(k ^ 2)) + C_2 * Real.exp (2 * k) * G * T * Real.log T * δ ^ (-(k ^ 2)) +
       C_1 * T * Real.log T * δ ^ (-(k ^ 2)) = C_3 * T * Real.log T * δ ^ (-(k ^ 2)) by dsimp only [C_3]; ring]
 
-/-- **Corollary 1.4(3) (Subcritical `0 < k < 1/2` Weighted Discrete Horizontal Moment):**
+/-- **Corollary 1.3 (Weighted Form: Subcritical `0 < k < 1/2` Weighted Discrete Horizontal Moment):**
 Under `RiemannHypothesis`, for every `c > 0`, there exists **`T_3(c) ≥ 100` strictly independent
 of `k`**, such that for every `k ∈ (0, 1/2)`, there exists `C_3(c, k) > 0` such that uniformly
 for all `T ≥ T_3` and all `c / log T ≤ δ ≤ 1/2`:
@@ -684,7 +684,7 @@ theorem f141_corollary4_subcritical_Jhor {c : ℝ} (hc : 0 < c) :
 end
 
 /-! ## Concrete Non-Vacuity Witness -/
-/-- Non-vacuity witness: Corollary 1.4 (`c = 1, k = 1/4`) + Gonek/HLZ exponent identity. -/
+/-- Non-vacuity witness: Corollary 1.3 & continuous recovery (`c = 1, k = 1/4`) + Gonek/HLZ exponent identity. -/
 example : (∃ T_3 C_3 : ℝ, (100 : ℝ) ≤ T_3 ∧ 0 < C_3) ∧ (∃ T_3d C_3d : ℝ, (100 : ℝ) ≤ T_3d ∧ 0 < C_3d) ∧
     (∃ T_3j C_3j : ℝ, (100 : ℝ) ≤ T_3j ∧ 0 < C_3j) ∧
     (1 - (2 * (1 / 4 : ℝ) - (1 / 4 : ℝ) ^ 2) = ((1 / 4 : ℝ) - 1) ^ 2) := by

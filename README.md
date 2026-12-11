@@ -45,6 +45,10 @@ cd scripts && uv run python verify_flint.py
 cd ../lean && lake exe cache get && lake build --wfail Solution Headline VerifyAxioms
 ```
 
+## License
+
+Scripts and verification tooling are licensed under [MIT](LICENSE) (reflected by the single-SPDX `MIT` field in [`CITATION.cff`](CITATION.cff) and [`.zenodo.json`](.zenodo.json)), the manuscript under `paper/` under [CC-BY-4.0](LICENSE), and all Lean 4 formalization files under `lean/` (including vendored prerequisites) under [Apache-2.0](lean/LICENSE-APACHE); see [`LICENSE`](LICENSE) and [`lean/NOTICE`](lean/NOTICE).
+
 ## Acknowledgments and Transparency Disclosure
 
 The author conceived the overarching research program, designed and engineered the automated research, formal-audit, and multi-kernel verification workflow, chose the research direction and publication scope, directed the AI agents, and takes responsibility for the release and its formal-verification pipeline. Large-language-model agents (Gemini 4 Neon via Antigravity) carried out the mathematical derivations, literature and primary-source checks, Lean 4 formalization, Python/FLINT verification scripts, LaTeX manuscript drafting, and isolated adversarial referee audits. The author did not independently hand-verify every mathematical proof step on paper; instead, mathematical soundness rests on end-to-end machine checking of every numbered result directly from standard Mathlib definitions across five independent Lean 4 kernels in three programming languages, whose exact theorem statements can be audited directly in [`lean/MicroWindow/SeamC/CoreDefs.lean`](lean/MicroWindow/SeamC/CoreDefs.lean), the four `Statement*.lean` files in [`lean/`](lean/README.md), and [`lean/Headline.lean`](lean/Headline.lean).

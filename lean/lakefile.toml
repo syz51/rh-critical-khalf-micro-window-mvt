@@ -1,5 +1,5 @@
 name = "rh-critical-khalf-micro-window-mvt"
-version = "1.2.0"
+version = "1.2.2"
 defaultTargets = [
   "SolutionRationalMVT",
   "SolutionLocalizationSeams",

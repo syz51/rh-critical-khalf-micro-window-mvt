@@ -7,7 +7,7 @@ End-to-end pure-Mathlib Lean 4 formalization (`leanprover/lean4:v4.36.0`) of eve
 1. **[`Headline.lean`](Headline.lean)** — Five-minute referee showcase stating Theorem 1.1, Corollary 1.2, Corollary 1.3, and the supporting engine Proposition 2.1 directly in raw Mathlib primitives (`RiemannHypothesis`, `riemannZeta`, `analyticOrderAt`, `MeasureTheory.integral`, `MeasureTheory.volume`, `Finset.sum`, `finsum` (`∑ᶠ`), `Nat.Coprime`, `ArithmeticFunction.vonMangoldt`, `IsPrimePow`, `Real.log`, `Real.exp`) with zero custom wrappers, plus a concrete instantiation witness exercising all `RiemannHypothesis`-conditional conclusions at explicit parameter values.
 2. **[`INDEX.md`](INDEX.md)** — Two-table verification map separating **Table A** (10 distinct new/extended results / 13 comparator-checked declarations) from **Table B** (known literature results formalized from Mathlib for completeness).
 3. **[`DEPARTURES.md`](DEPARTURES.md)** — Full statement representation audit confirming `Bucket B = 0` (zero avoidable statement weakenings).
-4. **[`VerifyAxioms.lean`](VerifyAxioms.lean)** — Prints transitive axioms for all 13 comparator-checked declarations and all 4 raw-Mathlib showcase declarations.
+4. **[`VerifyAxioms.lean`](VerifyAxioms.lean)** — Prints transitive axioms for all 13 comparator-checked declarations, all 4 raw-Mathlib showcase declarations, and the 3 Table B known literature results formalized for completeness.
 
 ## Four-Shard Comparator Architecture
 
